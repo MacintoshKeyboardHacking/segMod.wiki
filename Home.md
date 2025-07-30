@@ -8,9 +8,9 @@
 > implemented in py9b  
 
 ### communications interface
-* UART
+* [[UART]]
 > the protocol, on a wire  
-* BLE
+* [[BLE Beacons]]
 > the protocol, wrapped in Nordic UART service  
 > BLE beacons identify scooter model using 'manufacturing data'  
 > Packet size limits require  
