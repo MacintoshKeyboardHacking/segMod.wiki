@@ -1,3 +1,4 @@
+# THEN:
 ## ManufacturerData
 ### arduino.BLE
     char MANUFDAT[8]={ 0x4E, 0x42, 0x24, 0x00, 0x00, 0x00, 0x00, 0x00 };
@@ -24,9 +25,27 @@ Max|0x24|0x02|0|0|0|xx|
 
 ### UART Characteristics
     #define UART    "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
-    #define UART_RX "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"
-    #define UART_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"
+    #define UART_RX "6E400002-B5A3-F393-E0A9-E50E24DCCA9E" (WR, WR_NR)
+    #define UART_TX "6E400003-B5A3-F393-E0A9-E50E24DCCA9E" (NOTIFY, + 0x2902)
 
 ### Xiaomi Characteristics
     #define SERVICE2_UUID       "FE95"
     #define SERVICE2_CHA1       "0014"
+
+# NOW
+
+### in addition to "UART Characteristics" above "complete list of 128-bit uuids:", connecting also adds 
+    #define UART    "6E400001-0000-0000-0070-6A6F66637075"
+    #define UART_RX "6E400002-0000-0000-0070-6A6F66637075" (WR, WR_NR)
+    #define UART_TX "6E400003-0000-0000-0070-6A6F66637075" (NOTIFY, + 0x2902)
+
+### Xiaomi Characteristics
+    #define SERVICE2_UUID       "FE95"
+    #define SERVICE2_CHA1       "0014"
+
+## Manufacturer data is updated
+    #
+
+0x4e,0x42|model|encrypt?|unk-a|unk-b|unk-c|sum=FF
+
+0x4e,0x43 01 01 02 00 00 FB (gt3 pro)
