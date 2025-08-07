@@ -1,29 +1,43 @@
-### technical information regarding Segway's 2025 lineup: the ZT3, G3 Max, and GT3/GT3 Pro
+### technical information regarding Segway's 2025 lineup: the ZT3, G3 Max, and GT3/GT3 Pro  
+incomplete and possibly inaccurate  
 
-GT3_VCU_V3
-20250206
+## GT3_VCU_V3 (20250206)  
+
+8-pin connector on headunit to 6-pin julet in stalk  
+
+color|label|label|color  
+-|-|-|-  
+black|G|X|  
+blue|12D|X|  
+white|KEY|12C|red  
+green|CAN-L|CAN-N|yellow  
+
+the red (12C) wire is switched and turns off when the vehicle is resting.  I wonder, is it sourced by the VCU or the DRV?  
+the blue (12D) wire turns off when the vehicle is in deep-sleep.  
+  
+the white (KEY) wire is interesting, the voltage present changes...
+volt|state  
+-|-  
+3.2|dashboard is on  
+72|dashboard is off  
+16|vehicle is in deep-sleep  
+  
+flash chip PY25064HA is directly connected to MCU  
+
+## D1X_Core_Mainboard (MVT2)  
+  
+label|number|number|label  
+-|-|-|-  
+TX0|10|9|RX0  
+RX1|8|7|ID_0  
+TX1|6|5|ID_1  
+GND|4|3|1WIRE  
+5VO|2|1|GND  
 
 
-dashboard
+## BLE  
 
-bk G		X
-bl 12D		X
-wh KEY		12C		red
-gr CANL		CANN		ylw
 
--------------
-
-PY25064HA
-******************8
-BLE
-D1X_Core_Mainboard
-MVT2
-
-TX0	(9) RX0
-RX1	(7) ID_0
-TX1	(5) ID_1
-GND	(3) 1WIRE
-(2) 5VO	(1) GND 
 
 
 
