@@ -20,8 +20,12 @@ white (KEY) wire is interesting, the voltage present changes...
 volt|state  
 -|-  
 3.2|dashboard is on  
-72|dashboard is off  
+76|dashboard is off  
 16|vehicle is in deep-sleep  
+  
+tested pulling to GND via 10k resistor, voltage went from 78 to 7, so there must be a series impedance of 100k?  Short to ground=power button.
+
+
   
 ## GT3_VCU_V3 (20250206)  
 flash chip PY25064HA is directly connected to the MCU, an AT32 series  
