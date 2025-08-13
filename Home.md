@@ -1,41 +1,43 @@
-### technical information regarding Segway's 2025 lineup: the ZT3, G3 Max, and GT3/GT3 Pro  
-incomplete and possibly inaccurate  
+### Segway 2025 G3 Max, ZT3, GT3  
+incomplete and probably inaccurate  
 
-## GT3_VCU_V3 (20250206)  
-
-8-pin connector on headunit to 6-pin julet in stalk  
+## control cable  
+6-pin julet in stalk to 8-pin connector on dash  
 
 color|label|label|color  
 -|-|-|-  
 black|G|X|  
 blue|12D|X|  
 white|KEY|12C|red  
-green|CAN-L|CAN-N|yellow  
+green|CAN-L|CAN-H|yellow  
 
-the red (12C) wire is switched and turns off when the vehicle is resting.  I wonder, is it sourced by the VCU or the DRV?  
-the blue (12D) wire turns off when the vehicle is in deep-sleep.  
+if using an 'extension cable' or 'header', the colors will be different.  
+
+red (12C) wire is switched and turns off when the vehicle is resting.  I wonder, is it sourced by the VCU or the DRV?  
+blue (12D) wire only turns off when the vehicle is in deep-sleep.  
   
-the white (KEY) wire is interesting, the voltage present changes...
+white (KEY) wire is interesting, the voltage present changes...
 volt|state  
 -|-  
 3.2|dashboard is on  
 72|dashboard is off  
 16|vehicle is in deep-sleep  
   
-flash chip PY25064HA is directly connected to MCU  
-
-## D1X_Core_Mainboard (MVT2)  
-  
-label|number|number|label  
--|-|-|-  
-TX0|10|9|RX0  
-RX1|8|7|ID_0  
-TX1|6|5|ID_1  
-GND|4|3|1WIRE  
-5VO|2|1|GND  
+## GT3_VCU_V3 (20250206)  
+flash chip PY25064HA is directly connected to the MCU, an AT32 series  
+pads for 3.3v reset swd swck are labeled
 
 
 ## BLE  
+### D1X_Core_Mainboard (MVT2)  
+  
+label|number|number|label  
+-|-|-|-  
+TX0 1.8v|10|9|RX0 1.8v  
+RX1 3.3v|8|7|ID_0 pulled 3.3 by BLE  
+TX1 3.3v|6|5|ID_1 pulled 3.3 by BLE  
+GND|4|3|1WIRE 3.3, pulses to 0 every few seconds 
+5VO|2|1|GND  
 
 
 
