@@ -104,3 +104,59 @@ from app:
 set pattern code lock LRRL:  
 3e:16 71=86-68-0-0-	set pattern code lock LRRL  
 16:23 25=11-4-		display pattern unlock thing  
+
+
+*******************************************
+
+## Subscribed Parameters  
+
+here's how the stock BLE subscribes to realtime parameters. The only part I've really decoded is that the last field indicates the "width" of the response, 16 bit, 8 bit, down to nibbles and flags.  
+  
+foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
+  
+        +b'\x89\x52\x76\x7e\x10'  
+        +b'\x89\x7a\xaa\xdd\x10'    # drive mode (92=sport, 33=race)  
+        +b'\xc5\x0a\x44\xac\x10'  
+        +b'\xb3\xd1\xdd\xa3\x10'  
+        +b'\xb2\xd1\xdd\xa3\x10'  
+        +b'\xad\xd1\xdd\xa3\x10'  
+        +b'\xac\xd1\xdd\xa3\x10'  
+        +b'\xaf\xd1\xdd\xa3\x10'  
+        +b'\x44\x6c\xe5\x6f\x10'    # MPH  
+        +b'\xae\x48\x4a\xad\x10'  
+        +b'\x9e\xf9\x96\x90\x10'  
+        +b'\xe4\x65\x9b\x9c\x10'  
+        +b'\x92\x00\x9a\x22\x10'  
+  
+        +b'\x64\xd0\xf6\xa4\x08'    # battery percent  
+        +b'\x12\x45\x6a\x61\x08'  
+        +b'\x70\xe0\xe2\xb3\x08'  
+        +b'\x8a\x38\x99\xe7\x08'  
+  
+        +b'\xda\xb2\x89\x86\x04'    # mode?  
+        +b'\xa1\x24\x01\x7e\x04'  
+        +b'\x4b\xcb\xf9\xf8\x04'  
+        +b'\x75\x1d\xbc\xa2\x04'  
+  
+        +b'\x9f\x6f\x41\x42\x01'  
+        +b'\x98\x8d\xb2\x17\x01'  
+        +b'\x29\x0a\xbc\xcf\x01'  
+        +b'\xcc\xba\xe7\x88\x01'  
+        +b'\xe5\xe9\x99\x0c\x01'  
+        +b'\x61\xe9\x41\x18\x01'  
+        +b'\x8a\xa8\xb5\x16\x01'  
+        +b'\xb3\xd7\xef\x70\x01'  
+        +b'\x03\x26\x1a\x75\x01'  
+        +b'\x39\xb0\xbf\x06\x01'  
+        +b'\x3b\x26\xe8\x20\x01'  
+        +b'\x55\x25\x1a\x7f\x01'  
+        +b'\x2b\x71\x39\xf7\x01'  
+        +b'\x6b\x64\x4e\xac\x01'  
+        +b'\x19\xbd\x86\x00\x01'  
+        +b'\x1a\x93\x7d\x0c\x01'  
+        +b'\x??\x??')  
+  
+This yields a response like  
+162303fe:"0100009701000000000000000000000000000011000000000000005b5b5b000300da000afc"  
+  
+more investigation is needed.  
