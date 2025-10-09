@@ -1,4 +1,4 @@
-This wiki attempts to document the electrical interfaces and progmatic operation of the Segways 2024-2025 "3" series (F3, G3 Max, ZT3) with a focus on the GT3 Pro because that's what I own.
+This wiki attempts to document the electrical interfaces and progmatic operation of the Segways 2024-2025 "3 series" (F3, G3 Max, ZT3) with a focus on the GT3 Pro because that's what I own.
 
 Scooter hacking is not new, but existing resources are dated and lacking documentation.  Many of the leading innovators seem to have English as a second language, if at all.  A lot of people seem to be making money off the situation through unlock cables - $85 US on AliExpress, proprietary firmware with paid licensing - 70 Euros, and 3rd party parts with custom-firmware.
 
