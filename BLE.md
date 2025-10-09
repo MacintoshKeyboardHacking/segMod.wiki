@@ -12,8 +12,8 @@ GND|4|3|1WIRE idle 3.3v, pulsed to 0 by ??
   
   
 ### BT-100  
-48 pins, shielded in GT3 Pro, seen open on ZT3 (20241107 ZT3_VCU_PVT V3)  
-Segway's FCCID for the NB-BT100 module used in numerous "3" series scooters is 2BD7T-IF0001  
+48 pins, it lives on a carrier board with a LCD and is connected via a 10-pin header (laptop IDE pitch) to the VCU, either G3F3_VCU_PVT_V1 (20241119) in Max G3 GT3_VCU_V3 (20250206) in GT3 PRo.  shielded in GT3 Pro, seen open on ZT3 (20241107 ZT3_VCU_PVT V3)  
+Segway's FCCID for the NB-BT100 module used in numerous "3 series" scooters is 2BD7T-IF0001  
   
   
 The FCCID site hosts a "usermanual", which describes pinout  
@@ -23,4 +23,5 @@ the MCU appears to be BES2600IUC https://www.bestechnic.com/en/article/83/75.htm
   
 ### older models  
 previous generation BLE MCU was Goodix GR5515IGND, supported by https://github.com/goodix-ble/GR551x.SDK  
-FCCID 2ALS8-KS0004
+FCCID 2ALS8-KS0004  
+  
