@@ -1,10 +1,11 @@
 ## Welcome  
-RE documentation on the Segway "3" series  
+RE documentation on the Segway "3 series"  
 (2024-2025 F3, G3, GT3, ZT3)  
 incomplete and definitely inaccurate  
   
-I started this project because I felt the existing ninebot scooter hacking scene was unprofessional and disorganized.  Maybe it's a culture thing... most of the original R&D seems to have been conducted by non-native english speakers outside the US.  Information and tools are available, but mostly closed-source and with little documentation; in numerous cases vehicle firmware is permanently altered without notification.  Additionally, a new eco-system of 'paid' firmware hacks has emerged which benefits from this situation.  
+[[Overview]]: I started this project because I felt the existing ninebot scooter hacking scene was unprofessional and disorganized.  Maybe it's a culture thing or language barrier, most of the original R&D seems to have been conducted by non-native english speakers outside the US.  Information and tools are available, but mostly closed-source and with little documentation; in numerous cases vehicle firmware is permanently altered without notification.  Additionally, an eco-system of 'paid' firmware hacks attempts to profit from this situation.  
   
+[[Architecture]]: 4 ECUs connected via UART and CANbus  
   
 ## GT3 Pro Hardware  
   
@@ -51,6 +52,7 @@ GND|4|3|1WIRE idle 3.3v, pulsed to 0 by ??
 1wire interface should be probed further, might be an easier way to take control  
   
 ## BT-100 module  
+[[BLE]]  
 Segway's FCCID is here  
   
 48 pins, shielded in GT3 Pro, open in ZX3 seen on ali (20241107 ZT3_VCU_PVT V3)  
@@ -69,8 +71,6 @@ previous generation BLE MCU was Goodix GR5515IGND, supported by https://github.c
 > implemented in py9b  
 
 ### communications interface
-* [[UART]]
-> the protocol, on a wire  
 * [[BLE Beacons]]
 > the protocol, wrapped in Nordic UART service  
 > BLE beacons identify scooter model using 'manufacturing data' and possibly 16bit service ID 0xfe?? or 128bit Nordic UART service ID 
