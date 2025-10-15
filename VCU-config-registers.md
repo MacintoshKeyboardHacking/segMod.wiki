@@ -177,3 +177,37 @@ This yields a response like
   
   
 more investigation is needed.  
+  
+## patterns  
+some status isn't "clearly" communicated, it's a sequence of this that that this, other that that this... here's some examples.  
+  
+abnormality alert, first touch  
+16:23 62=00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 62=00 00  
+  
+touched again, soon after, warning display  
+16:23 62=00 00  
+16:23 62=00 00  
+16:23 25=05 00  
+16:23 25=05 00  
+  
+motion stopped:  
+16:23 62=00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 62=00 00  
+16:4 51=00 00  
+16:4 51=00 00  
+16:23 25=00 00  
+16:23 25=00 00  
+  
+  
+motion clear:  
+16:23 25=00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 62=00 00  
+  
