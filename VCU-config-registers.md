@@ -19,7 +19,7 @@ I went through the app and toggled every setting off and back on.  Here's what I
 16:23 d5=1-0-		throttle when autopark!  
   
 16:23 d5=0-0-		brake... ready to drive engage!  
-16:23 d5=8-0-           push a knob  
+16:23 d5=8-0-           push a knob "not allowed"   
 16:23 d5=c-0-		cruise?  
   
 23:16 d2=d-0-		ambient light level sensor  
@@ -125,35 +125,35 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
         +b'\x44\x6c\xe5\x6f\x10'    # MPH  
         +b'\xae\x48\x4a\xad\x10'  
         +b'\x9e\xf9\x96\x90\x10'  
-        +b'\xe4\x65\x9b\x9c\x10'    # c806 in 2wd race boost, 0 otherwise
+        +b'\xe4\x65\x9b\x9c\x10'    # HH boostgauge (0xc8=200), LL 06 in 2wd race boost, 0 otherwise
         +b'\x92\x00\x9a\x22\x10'  
   
-        +b'\x64\xd0\xf6\xa4\x08'    # battery percent  
-        +b'\x12\x45\x6a\x61\x08'    # battery percent  
-        +b'\x70\xe0\xe2\xb3\x08'    # battery percent  
-        +b'\x8a\x38\x99\xe7\x08'  
+        +b'\x64\xd0\xf6\xa4\x08'    # battery percent bar  
+        +b'\x12\x45\x6a\x61\x08'    # battery background gauge  
+        +b'\x70\xe0\xe2\xb3\x08'    # battery percent ?  
+        +b'\x8a\x38\x99\xe7\x08'    # ??
   
-        +b'\xda\xb2\x89\x86\x04'    # H:? L:mode (1=walk, 2=eco, 3=sport, 4=race)  
-        +b'\xa1\x24\x01\x7e\x04'  
-        +b'\x4b\xcb\xf9\xf8\x04'    # H:? L:headlights (0=off, 1=low, 2=high, 3=auto)
-        +b'\x75\x1d\xbc\xa2\x04'  
+        +b'\xda\xb2\x89\x86\x04'    # H:charging (1=charging, 2=flash charging)
+        +b'\xa1\x24\x01\x7e\x04'    # L:mode (1=walk, 2=eco, 3=sport, 4=race)  
+        +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
+        +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
   
-        +b'\x9f\x6f\x41\x42\x01'  *a  
-        +b'\x98\x8d\xb2\x17\x01'  *a  
-        +b'\x29\x0a\xbc\xcf\x01'  *a  
-        +b'\xcc\xba\xe7\x88\x01'  *a  
-        +b'\xe5\xe9\x99\x0c\x01'  *a  
-        +b'\x61\xe9\x41\x18\x01'  *a  
-        +b'\x8a\xa8\xb5\x16\x01'  *a  
-        +b'\xb3\xd7\xef\x70\x01'  *a  
-        +b'\x03\x26\x1a\x75\x01'  
-        +b'\x39\xb0\xbf\x06\x01'  
-        +b'\x3b\x26\xe8\x20\x01'  
-        +b'\x55\x25\x1a\x7f\x01'  
-        +b'\x2b\x71\x39\xf7\x01'  
+        +b'\x9f\x6f\x41\x42\x01'  *a  8 2wd icon  
+        +b'\x98\x8d\xb2\x17\x01'  *a  4 sabs on icon  
+        +b'\x29\x0a\xbc\xcf\x01'  *a  2 sdtc disabled icon  
+        +b'\xcc\xba\xe7\x88\x01'  *a  1 "trip" (vs odo)  
+        +b'\xe5\xe9\x99\x0c\x01'  *a  8 imperial set, metric clear
+        +b'\x61\xe9\x41\x18\x01'  *a  4 TCS disabled icon  
+        +b'\x8a\xa8\xb5\x16\x01'  *a  2 "parking" engaged  
+        +b'\xb3\xd7\xef\x70\x01'  *a  1 "power" regen  
+        +b'\x03\x26\x1a\x75\x01'  8 "caution brake now" impact warning  
+        +b'\x39\xb0\xbf\x06\x01'  4 anti bumping on  
+        +b'\x3b\x26\xe8\x20\x01'  2 downhill assist on  
+        +b'\x55\x25\x1a\x7f\x01'  1 uphill pushing on  
+        +b'\x2b\x71\x39\xf7\x01'  8 "H"ill mode enable  
         +b'\x6b\x64\x4e\xac\x01'  
-        +b'\x19\xbd\x86\x00\x01'  
-        +b'\x1a\x93\x7d\x0c\x01'  
+        +b'\x19\xbd\x86\x00\x01'  2 cruise control on  
+        +b'\x1a\x93\x7d\x0c\x01'  1 external battery installed  
         +b'\x??\x??')  
   
 *a:  
