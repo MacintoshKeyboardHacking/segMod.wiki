@@ -28,7 +28,7 @@ from app:
 
 3e:16 1d=19-09- abnormality alert off			0... .... .... ....  
 3e:16 1d=19-89- abnormality alert on			1... .... .... ....  
-3e:16 1d=19-81- direction indiciator sound off	.... 0... .... ....  
+3e:16 1d=19-81- direction indiciator sound off	        .... 0... .... ....  
 3e:16 1d=19-89- direction indicator sound on		.... 1... .... ....  
 3e:16 1d=9d-88-? set digital code lock 0001		.... .... 1... .... ?  
 3e:16 1d=1d-88-? set combination lock			.... .... 0... .... ?  
@@ -48,7 +48,7 @@ from app:
 3e:16 1e=21-0b- app function tone on			.... .... .... ...1  
 3e:16 1e=20-0b- app function tone off			.... .... .... ...0  
   
-3e:16 1f=01-02- disable abn-alert after fold=on	.... ..1. .... ....  
+3e:16 1f=01-02- disable abn-alert after fold=on	        .... ..1. .... ....  
 3e:16 1f=01-00- disable abn-alert after fold=off	.... ..0. .... ....  
 3e:16 1f=01-01- poweroff after folding: on		.... ...1 .... ....  
 3e:16 1f=01-00- poweroff after folding: off		.... ...0 .... ....  
@@ -98,7 +98,7 @@ from app:
 16:23 25=13-00-  (scheduled charging off?)
   
 3e:16 61=01-00-!	set digital code lock 0001  
-3e:16 1d=9d-88-	set digital code lock 0001  
+3e:16 1d=9d-88-	        set digital code lock 0001  
 (periodic time set)	16:23 3d=0-0-1f-12-f-3b-  
   
 set pattern code lock LRRL:  
@@ -114,7 +114,7 @@ here's how the stock BLE subscribes to realtime parameters. The only part I've r
   
 foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
   
-        +b'\x89\x52\x76\x7e\x10'  
+        +b'\x89\x52\x76\x7e\x10'    # HH - acceleration intensity?
         +b'\x89\x7a\xaa\xdd\x10'    # miles to zero in current mode  
         +b'\xc5\x0a\x44\xac\x10'  
         +b'\xb3\xd1\xdd\xa3\x10'  
@@ -138,40 +138,27 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
         +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
         +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
   
-        +b'\x9f\x6f\x41\x42\x01'  *a  8 2wd icon  
-        +b'\x98\x8d\xb2\x17\x01'  *a  4 sabs on icon  
-        +b'\x29\x0a\xbc\xcf\x01'  *a  2 sdtc disabled icon  
-        +b'\xcc\xba\xe7\x88\x01'  *a  1 "trip" (vs odo)  
-        +b'\xe5\xe9\x99\x0c\x01'  *a  8 imperial set, metric clear
-        +b'\x61\xe9\x41\x18\x01'  *a  4 TCS disabled icon  
-        +b'\x8a\xa8\xb5\x16\x01'  *a  2 "parking" engaged  
-        +b'\xb3\xd7\xef\x70\x01'  *a  1 "power" regen  
-        +b'\x03\x26\x1a\x75\x01'  8 "caution brake now" impact warning  
-        +b'\x39\xb0\xbf\x06\x01'  4 anti bumping on  
-        +b'\x3b\x26\xe8\x20\x01'  2 downhill assist on  
-        +b'\x55\x25\x1a\x7f\x01'  1 uphill pushing on  
-        +b'\x2b\x71\x39\xf7\x01'  8 "H"ill mode enable  
-        +b'\x6b\x64\x4e\xac\x01'  
-        +b'\x19\xbd\x86\x00\x01'  2 cruise control on  
-        +b'\x1a\x93\x7d\x0c\x01'  1 external battery installed  
+        +b'\x9f\x6f\x41\x42\x01'  # 8 2wd icon  
+        +b'\x98\x8d\xb2\x17\x01'  # 4 sabs on icon  
+        +b'\x29\x0a\xbc\xcf\x01'  # 2 sdtc disabled icon  
+        +b'\xcc\xba\xe7\x88\x01'  # 1 "trip" (vs odo)  
+        +b'\xe5\xe9\x99\x0c\x01'  # 8 imperial set, metric clear
+        +b'\x61\xe9\x41\x18\x01'  # 4 TCS disabled icon  
+        +b'\x8a\xa8\xb5\x16\x01'  # 2 "parking" engaged  
+        +b'\xb3\xd7\xef\x70\x01'  # 1 "power" regen  
+  
+        +b'\x03\x26\x1a\x75\x01'  # 8 "caution brake now" impact warning  
+        +b'\x39\xb0\xbf\x06\x01'  # 4 anti bumping on  
+        +b'\x3b\x26\xe8\x20\x01'  # 2 downhill assist on  
+        +b'\x55\x25\x1a\x7f\x01'  # 1 uphill pushing on  
+        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"ill mode enable  
+        +b'\x6b\x64\x4e\xac\x01'  # ?
+        +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
+        +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
         +b'\x??\x??')  
   
-*a:  
-1wd  
-58: ready  
-59: slowing  
-5a: autoparked  
   
-2wd  
-d8: ready  
-da: autoparked  
   
-2wd race  
-f8: ready  
-f9: slowing down  
-fa: autoparked  
-  
-
 This yields a response like  
         16:23 fe=01 00 00 1b 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 c8 06 00 00 53 53 53 00 04 00 fa 00  
   
