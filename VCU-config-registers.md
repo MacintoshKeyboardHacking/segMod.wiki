@@ -116,22 +116,23 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
   
         +b'\x89\x52\x76\x7e\x10'    # HH - acceleration intensity?
         +b'\x89\x7a\xaa\xdd\x10'    # miles to zero in current mode  
-        +b'\xc5\x0a\x44\xac\x10'  
-        +b'\xb3\xd1\xdd\xa3\x10'  
-        +b'\xb2\xd1\xdd\xa3\x10'  
-        +b'\xad\xd1\xdd\xa3\x10'  
-        +b'\xac\xd1\xdd\xa3\x10'  
-        +b'\xaf\xd1\xdd\xa3\x10'  
+        +b'\xc5\x0a\x44\xac\x10'   # trip distance?
+        +b'\xb3\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xb2\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xad\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xac\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xaf\xd1\xdd\xa3\x10'   "00 00"
         +b'\x44\x6c\xe5\x6f\x10'    # MPH  
-        +b'\xae\x48\x4a\xad\x10'  
-        +b'\x9e\xf9\x96\x90\x10'  
+        +b'\xae\x48\x4a\xad\x10'   "00 05"
+        +b'\x9e\xf9\x96\x90\x10'   "01 00"
         +b'\xe4\x65\x9b\x9c\x10'    # HH boostgauge (0xc8=200), LL 06 in 2wd race boost, 0 otherwise
+                                    # LL is 0<>6 as HH is 0<>c8(100*2)....  "0100" (hh=1 ll=0): "enable boost fail"
         +b'\x92\x00\x9a\x22\x10'  
   
         +b'\x64\xd0\xf6\xa4\x08'    # battery percent bar  
         +b'\x12\x45\x6a\x61\x08'    # battery background gauge  
         +b'\x70\xe0\xe2\xb3\x08'    # battery percent ?  
-        +b'\x8a\x38\x99\xe7\x08'    # ??
+        +b'\x8a\x38\x99\xe7\x08'    "00"
   
         +b'\xda\xb2\x89\x86\x04'    # H:charging (1=charging, 2=flash charging)
         +b'\xa1\x24\x01\x7e\x04'    # L:mode (1=walk, 2=eco, 3=sport, 4=race)  
@@ -144,14 +145,14 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
         +b'\xcc\xba\xe7\x88\x01'  # 1 "trip" (vs odo)  
         +b'\xe5\xe9\x99\x0c\x01'  # 8 imperial set, metric clear
         +b'\x61\xe9\x41\x18\x01'  # 4 TCS disabled icon  
-        +b'\x8a\xa8\xb5\x16\x01'  # 2 "parking" engaged  
-        +b'\xb3\xd7\xef\x70\x01'  # 1 "power" regen  
+        +b'\x8a\xa8\xb5\x16\x01'  # 2 vehicle is parked  
+        +b'\xb3\xd7\xef\x70\x01'  # 1 RBS active
   
         +b'\x03\x26\x1a\x75\x01'  # 8 "caution brake now" impact warning  
         +b'\x39\xb0\xbf\x06\x01'  # 4 anti bumping on  
         +b'\x3b\x26\xe8\x20\x01'  # 2 downhill assist on  
         +b'\x55\x25\x1a\x7f\x01'  # 1 uphill pushing on  
-        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"ill mode enable  
+        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"illpark mode enable  
         +b'\x6b\x64\x4e\xac\x01'  # ?
         +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
         +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
@@ -198,3 +199,21 @@ motion clear:
 16:23 d3=08 00 00 00  
 16:23 62=00 00  
   
+  
+*************
+in ram:  
+16:55 = battery %
+16:57 = throttle?  00 00 > b4 01   (0x01b4)
+16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)
+
+16:5e-5f: ?? 0? ?? 0?
+
+16:62 xx xx (ride timer that stops sometimes (when parked?))
+16:63 xx xx (ride timer that doesn't stop)
+16:66 xx xx ?? ?? (larger counter, absolute timer?)
+
+16:68 xx xx ride timer starts 0
+16:69 xx xx faster ride timer starts 0
+16:6a xx xx mid speed timer starts 0
+
+16:6b 04/0e/18 01 - 
