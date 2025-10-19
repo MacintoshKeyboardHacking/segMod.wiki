@@ -25,3 +25,29 @@ the MCU appears to be BES2600IUC https://www.bestechnic.com/en/article/83/75.htm
 previous generation BLE MCU was Goodix GR5515IGND, supported by https://github.com/goodix-ble/GR551x.SDK  
 FCCID 2ALS8-KS0004  
   
+## Registers
+16:04 51=2-0-		status=booting, locked    
+16:23 25=2-0-		dashboard: booting  
+  
+16:23 25=1-0-		dashboard: booted, unlocked    
+16:23 3d=0-0-1f-d-6-12-	current time  
+16:04 51=1-0-		status=booted, unlocked  
+  
+16:23 25=0-0-		dashboard: shutdown  
+16:04 51=0-0-		status=shutdown  
+  
+16:23 60=0-0-		off  
+16:23 60=1-0-		left turn  
+16:23 60=2-0-		right turn  
+  
+16:23 d5=4-0-		
+16:23 d5=1-0-		throttle when autopark!  
+  
+16:23 d5=0-0-		brake... ready to drive engage!  
+16:23 d5=8-0-           push a knob "not allowed"   
+16:23 d5=c-0-		cruise?  
+  
+16:23 25=13-00-         (scheduled charging off?)  
+16:23 25=11-4-		display pattern unlock thing  
+
+  
