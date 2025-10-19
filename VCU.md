@@ -1,4 +1,4 @@
-## GT3  
+## Config Registers  
 I went through the app and toggled every setting off and back on.  Here's what I logged:  ``  
 
 16:04 51=2-0-		status=booting, locked    
