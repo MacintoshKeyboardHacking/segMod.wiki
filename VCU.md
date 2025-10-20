@@ -196,19 +196,40 @@ motion clear:
   
   
 *************
-in ram:  
-16:55 = battery %
-16:57 = throttle?  00 00 > b4 01   (0x01b4)
-16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)
 
-16:5e-5f: ?? 0? ?? 0?
+## Registers  
+  
+16:55 = battery %  
+16:57 = throttle?  00 00 > b4 01   (0x01b4)  
+16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
+  
+16:5e-5f: ?? 0? ?? 0?  
+  
+16:62 xx xx (ride timer that stops sometimes (when parked?))  
+16:63 xx xx (ride timer that doesn't stop)  
+16:66 xx xx ?? ?? (larger counter, absolute timer?)  
+  
+16:68 xx xx ride timer starts 0  
+16:69 xx xx faster ride timer starts 0  
+16:6a xx xx mid speed timer starts 0  
+  
+16:6b 04/0e/18 01 -  
+  
+3e<16 18: 0e 02  04 01  00 00  0f 60 [32 08] 0d 89  21 0b [01 00]  
+3e<16 18: 0e 02  04 01  00 00  0f 60  32 08  0d 89  21 0b  41 00  
+  
+3e<16 f8: 00 00  00 00 [10 b9] 05 00  00 00  00 00  00 00 [71 b3]  
+3e<16 f8: 00 00  00 00  30 d4  05 00  00 00  00 00  00 00  75 b3  
+  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  55 00  00 00  00 00  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  0f 00  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  1e 00  
+  
+3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  9b 05  02 07  
+3e<16 58: 00 00  00 00  04 00  00 00  00 00  01 00  ec 02  a7 03  
+3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  54 07  2a 09  
+                       drivem  
 
-16:62 xx xx (ride timer that stops sometimes (when parked?))
-16:63 xx xx (ride timer that doesn't stop)
-16:66 xx xx ?? ?? (larger counter, absolute timer?)
-
-16:68 xx xx ride timer starts 0
-16:69 xx xx faster ride timer starts 0
-16:6a xx xx mid speed timer starts 0
-
-16:6b 04/0e/18 01 - 
+3e<16 60: 00 00  00 00 [fa 16] 00 00 [57 1b] 04 00 [4d c5] 01 00  
+3e<16 68:[40 00][f0 04][c6 04][dc 00] 00 00 [13 00] 00 00  00 00  
+  
