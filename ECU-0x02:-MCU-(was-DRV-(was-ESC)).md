@@ -28,7 +28,8 @@ Only accessible while the scooter is on
  
                                               speed limits kmh    volts*10  
       3 3e<02 88: 01 00  01 00  00 00  00 00  33 00  33 00  33 00  ff 02  
-
+ 
+              watts avg  watts1 watts2 postive_only_watts_avg  ?  ? ? 
       3 3e<02 90: 62 00  cd 00  b9 00  d8 01  00 00  01 00  00 00  00 00  
 
       1 3e<02 a0: ce 07  01 08  0b 08  f8 07  06 09  e3 08  d0 07  da 07  
