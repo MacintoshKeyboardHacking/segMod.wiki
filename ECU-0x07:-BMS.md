@@ -10,11 +10,13 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
 ## Registers
         07 00: 00 00  07 00  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  
         07 08: ?? ??  00 00  7c 32  00 00  04 00  01 00  04 01  00 00  
-
-        07 10: 14 00  d0 02  08 00  b8 0b [3f 00] 0c 0d  8e 0d  fc 0d  
+  
+                                         current WH cap    factory WH capacity   
+        07 10: 14 00  d0 02  08 00  b8 0b [3f 00  0c 0d]  8e 0d  fc 0d  
         07 10: 14 00  d0 02  08 00  b8 0b  6c 00  0c 0d  8e 0d  fc 0d  
                20     720    8      3000   108    3340   3470   3580
-
+  
+               maybe cell voltage/current limit threshold?
         07 18: 42 0e  9c 0e  f6 0e  50 0f  be 0f  f0 0f  54 10  00 00  
                3650   3740   3830   3920   4030   4080   4180
 
@@ -25,8 +27,8 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
         07 40: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
         07 48: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
         07 50: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  e8 03  
-                                                                1000
-                             3000
+                                                                1000  
+                            WH fcty WH remain
         07 58: 00 00  08 00  b8 0b [d0 02] 00 00  00 00  00 00  00 00  WH remaining?
         07 58: 00 00  08 00  b8 0b  f6 09  00 00  00 00  00 00  00 00  charged to 85%  
 
@@ -34,15 +36,18 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
         07 68: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
         07 70: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
         07 78: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
+
         07 80: 00 00  00 00  64 00  00 00  00 00  00 00  00 00  00 00  
 
                              3000         
-        07 88: 02 00  00 00  b8 0b  00 00 [cb 1b][8e 01] 64 00 [18 00] (wh remaining?) (charge current) (max charge=100) (current charge %) 
-        07 88: 02 00  00 00  b8 0b  00 00  dc 1f  00 00  64 00  55 00  charged to 85%
+        07 88: 02 00  00 00  b8 0b  00 00 [cb 1b][8e 01] 64 00 [18 00] (volts*100) (charge current) (100) (current charge %)  
+        07 88: 02 00  00 00  b8 0b  00 00  dc 1f  00 00  64 00  55 00  charged to 85%  
   
-        07 90:*20 03* 50 19  04 00 *00 00* 06 01  f0 0c  1b 00  1a 00  .... 2 bi-cell temp  
-        07 90: 20 03  64 19  01 00  00 00  00 00  73 09  17 00  16 00  unplugged, really idle  
-  
+       80, norm volt? available amps*100?  est charge time?
+        07 90:*20 03*[50 19] 04 00 *00 00*[06 01] f0 0c  1b 00  1a 00  .... 2 bi-cell temp  
+        07 90: 20 03  64 19 [01 00] 00 00  00 00  73 09  17 00  16 00  unplugged, really idle  
+                         discharge/regen/?  
+
         07 98: 1b 00  1a 00  1b 00  1b 00  1c 00  1b 00 *00 00**00 00* 6 bi-cell temp  
   
         07 a0: e9 0d  ea 0d  ea 0d  ea 0d  e8 0d  e8 0d  e9 0d  e8 0d  16 per-cell voltage  
@@ -55,7 +60,7 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
         07 c0:[03 00] 00 00  00 00  45 00  0e 00  12 50  42 54  57 33  drive mode?  
         07 c0: 01 00  00 00  00 00  45 00  0e 00  12 50  42 54  57 33  
   
-        07 c8: 33 20  58 02 [e1 00] 20 01  00 00  04 00 [18 00] 00 00  time remaining for full charge?  percent charged
+        07 c8: 33 20  58 02  e1 00  20 01  00 00  04 00 [18 00] 00 00   percent charged
         07 c8: 33 20  58 02  81 00  20 01  00 00  04 00  55 00  00 00  
   
                              2160
@@ -66,17 +71,20 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
         07 d8: 00 00 [cc 03] 00 00  00 00  00 00  00 00  00 00 [95 17] 
         07 d8: 00 00  cf 03  00 00  00 00  00 00  00 00  00 00  02 69  
   
-                      55098         8685
-        07 e0: 00 00 [3a d7] 01 00 [ed 21] 00 00  00 00  00 00  00 00  total distance?  
+                   lifetime energy out         8685
+        07 e0: 00 00 [3a d7 01 00] [ed 21] 00 00  00 00  00 00  00 00  total distance?  
         07 e0: 00 00  d0 dc  01 00  54 22  00 00  00 00  00 00  00 00  
   
                                                   13152
         07 e8: 00 00  00 00  20 00  00 00  0a 7f [60 33] 00 00  00 00  
         07 e8: 00 00  00 00  20 00  00 00  0a 7f  61 34  00 00  00 00  
+
   
                1000          679    777
         07 f0: e8 03  00 00 [a7 02][09 03] 00 00  00 00  00 00  00 00  
         07 f0: e8 03  00 00  8f 09  20 0a  00 00  00 00  00 00  00 00  
+   6 3e<07 f0: e8 03  00 00  00 05  e6 04  00 00  00 00  00 00  00 00  
+
   
         07 f8: 00 00 [1b 00] 00 00  00 00  00 00  00 00  00 00  5a 5a  battery external temp  
   
