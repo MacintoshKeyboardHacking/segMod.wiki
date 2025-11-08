@@ -53,3 +53,9 @@ PY25Q64HA
 0x90·0x00·0x00·0x00·0x00 'Read Manufacture ID REMS 90H 3 1+ Read manufacturer ID/device ID data'  
 0xFF·0x51·0x7C·0x64·0x04  
 
+*********************  
+## ERROR 35  
+  
+https://service.segway.com/us-en/search/questionDetail?id=59263&esId=p3BuqWKih0iZ7oNXGDMd8u3vkSSa99Jh  
+  
+
