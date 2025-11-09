@@ -42,6 +42,8 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
                              3000         
         07 88: 02 00  00 00  b8 0b  00 00 [cb 1b][8e 01] 64 00 [18 00] (volts*100) (charge current) (100) (current charge %)  
         07 88: 02 00  00 00  b8 0b  00 00  dc 1f  00 00  64 00  55 00  charged to 85%  
+        07 88: 02 00  00 00  b8 0b  00 00  e3 1f  fb ff  63 00  55 00
+
   
        80, norm volt? available amps*100?  est charge time?
         07 90:*20 03*[50 19] 04 00 *00 00*[06 01] f0 0c  1b 00  1a 00  .... 2 bi-cell temp  
@@ -56,7 +58,7 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
   
         07 b8: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
   
-                                                  20498  21570  13143
+              03=charging                         20498  21570  13143
         07 c0:[03 00] 00 00  00 00  45 00  0e 00  12 50  42 54  57 33  drive mode?  
         07 c0: 01 00  00 00  00 00  45 00  0e 00  12 50  42 54  57 33  
   
@@ -65,7 +67,8 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
   
                              2160
         07 d0: 00 00 [7b 00] 70 08  00 00 [05 00] 00 00  00 00  00 00  
-        07 d0: 00 00  33 06  70 08  00 00  49 00  00 00  00 00  00 00  something remaining?
+        07 d0: 00 00  33 06  70 08  00 00  49 00  00 00  00 00  00 00  something remaining?  
+                    KWH_added KWH_fctycap
   
                       972
         07 d8: 00 00 [cc 03] 00 00  00 00  00 00  00 00  00 00 [95 17] 
