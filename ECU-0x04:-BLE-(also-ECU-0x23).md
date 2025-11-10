@@ -11,19 +11,30 @@ GND|4|3|1WIRE idle 3.3v, pulsed to 0 by ??
 5VO|2|1|GND  
   
   
-### BT-100  
-48 pins, it lives on a carrier board with a LCD and is connected via a 10-pin header (laptop IDE pitch) to the VCU, either G3F3_VCU_PVT_V1 (20241119) in Max G3 GT3_VCU_V3 (20250206) in GT3 PRo.  shielded in GT3 Pro, seen open on ZT3 (20241107 ZT3_VCU_PVT V3)  
-Segway's FCCID for the NB-BT100 module used in numerous "3 series" scooters is 2BD7T-IF0001  
+### NB-BT100  
+a low-power BT/BLE 5.3 dual-mode Bluetooth module, equipped
+with a Bluetooth SOC containing 4MB Flash and 512KB SRAM; the dual-core M33 processor operates up to 192MHz.
+
+48 pins, it lives on a carrier board with a LCD and is connected via a 10-pin header (laptop IDE pitch) to the VCU, either 'G3F3_VCU_PVT_V1' (20241119) in the Max G3 or 'GT3_VCU_V3' (20250206) in the GT3.  The ZT3 features the same SOC but it is integrated to the VCU board.  AliExpress ZT3 dashboards labeled 'ZT3_VCU_PVT V3' (20241107) have the BT100 unshielded.  
+
+Segway's FCCID for the NB-BT100 module used in numerous x3 series scooters is 2BD7T-IF0001  
   
+All GPIO levels only support 1.8 V, please pay attention to the voltage level matching  
   
-The FCCID site hosts a "usermanual", which describes pinout  
-https://fcc.report/FCC-ID/2BD7T-IF0001  
+FCC hosted datasheet  
+https://fcc.report/FCC-ID/2BD7TIF0001/7036062.pdf  
   
-the MCU appears to be BES2600IUC https://www.bestechnic.com/en/article/83/75.html  
+FCC internal photos  
+https://fcc.report/FCC-ID/2BD7T-IF0001/7036060  
+  
+the MCU appears to be a BES2600IUC https://www.bestechnic.com/en/article/83/75.html  
+https://device.report/wifi/WFA120985  
+not quite the same chip datasheet: https://www.bestechnic.com/Uploads/keditor/file/20241011/20241011105539_55063.pdf  
+  
   
 ### older models  
-previous generation BLE MCU was Goodix GR5515IGND, supported by https://github.com/goodix-ble/GR551x.SDK  
-FCCID 2ALS8-KS0004  
+a previous generation BLE (FCCID 2ALS8-KS0004) used Goodix GR5515IGND MCU, supported by https://github.com/goodix-ble/GR551x.SDK  
+  
   
 ## Registers
 16:04 51=2-0-		status=booting, locked    
