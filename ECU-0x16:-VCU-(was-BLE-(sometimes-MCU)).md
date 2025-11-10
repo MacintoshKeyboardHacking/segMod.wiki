@@ -204,6 +204,9 @@ motion clear:
 
 ## Registers  
   
+  
+16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"  
+
 16:55 = battery %  
 16:57 = throttle?  00 00 > b4 01   (0x01b4)  
 16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
