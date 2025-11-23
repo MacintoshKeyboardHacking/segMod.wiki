@@ -1,0 +1,60 @@
+```
+./sendcmd.py 5aa5023e16790001002fff		turn on
+./sendcmd.py 5aa5023e16790002002eff		turn off
+
+
+./sendcmd.py 5aa5023e165600000053ff		un-break scooter (turns on)
+./sendcmd.py 5aa5023e165600010052ff		completely break scooter
+
+5aa5023e0703825a00d9fe	set charge limit 90%
+
+write:
+../../myBLE2/sendcmd.py 5aa5023f16024b00005bff - ??? while the charging LED is red, this write makes it go green for a second before switching back to red.
+
+5a a5 02 3e 07 7a 00 00 01 3d ff		deep sleep command in app
+5a a5 00 07 3e fa 00 c0 fe                      response to deep sleep command
+
+
+slow to respond: (so slow, something must be happening)
+     16 TX: 5a a5 02 3f 16 02 49 05 00 58 ff
+     19 TX: 5a a5 02 3f 16 02 5a 02 00 4a ff
+     19 TX: 5a a5 02 3f 16 02 a5 00 00 01 ff
+     20 TX: 5a a5 02 3f 16 02 c8 47 31 66 fe
+
+
+ECU 0x16, 0x4b not readable when off (no response)
+
+        related to start/stop heartbeat CMD 0x7a 00/01s?
+    134 5a a5 02 23 16 02 2e 01 00 93 ff 
+    147 5a a5 02 23 16 02 2e 00 00 94 ff 
+
+suspicious, seen during my first unbrick attempts
+5a a5 02 23 16 02 84 01 00 3d ff 
+
+
+# BLE connection is active... start 7a-01?
+WB 16>23 40= 01 00  ........
+
+
+was it this command which stopped the periodic 0xfe pkts?  need verify
+TX: 5a a5 02 23 16 01 fd 02 00 c4 fe 
+
+WB 16>23 fe= 01 00  00 79  01 00  00 00  00 00  00 00  00 00  00 00  00 00  00 05  01 00  00 00  00 00  00 2c  2c 2c  00 02  00 da  00 ................................
+TX: 5a a5 02 23 16 01 fe 02 00 c3 fe ................................
+TX: 5a a5 02 23 16 01 ff 02 00 c2 fe ................................
+TX: 5a a5 02 23 16 01 00 02 00 c1 ff ......................
+WB 16>23 25= 00 00  
+
+probably nothing:
+TX: 5a a5 02 3f 16 01 2a 02 00 7b ff 
+WB 16>23 40= 00 00  
+WB 16>23 40= 00 00  
+WB 16>23 40= 00 00  
+RX: 5a a5 02 16 3f 04 2a 00 00 7a ff 
+XX: 5a a5 02 3f 16 02 2a 00 00 7c ff ..
+WS: 5a a5 02 16 3f 05 2a 01 00 78 ff 
+
+TX: 5a a5 02 3f 16 01 7f 02 00 26 ff ................................
+
+
+```
