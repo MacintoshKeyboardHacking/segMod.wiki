@@ -1,5 +1,5 @@
 ## Welcome  
-RE documentation on the Segway "3 series"  
+RE documentation on the Segway 'x3 series'  
 (2024-2025 F3, G3, GT3, ZT3)  
 incomplete and definitely inaccurate  
   
@@ -23,7 +23,7 @@ green|CAN-L|CAN-H|yellow
 (if using an "extension cable" or "header", the colors will be different)  
   
 red (12C) wire is switched and turns off when the vehicle is resting.  
-blue (12D) wire provides power to the VCU, turns off when the vehicle is in deep-sleep.  stays on while resting if 'abnormality alert' is enabled.  
+blue (12D) wire provides power to the VCU, stays on while resting, turns off when the vehicle is in deep-sleep.  
   
 white (KEY) wire is pulled to ground by the power button, pulled to full battery voltage (~80 volts) via 100k when vehicle is off.  
 volt|state  
@@ -35,7 +35,9 @@ volt|state
 (this "deep-sleep" reading might have just been capacitor? needs retest)  
   
 ## GT3_VCU_V3 (20250206)  
-the flash chip, PY25064HA, is directly connected to the MCU, an AT32 series  
+the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
+can be read by pulling the RESET pad to GND, needed to tri-state the SPI CLK  
+  
 test pads for 3.3v, reset, swd, swck are labeled  
   
 ## D1X_Core_Mainboard (MVT2)  
