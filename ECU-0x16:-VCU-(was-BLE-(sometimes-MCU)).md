@@ -1,3 +1,4 @@
+
 ## Config Registers  
   
 I went through the app and toggled every setting off and back on.  Here's what I logged:  
@@ -240,4 +241,36 @@ motion clear:
 
 3e<16 60: 00 00  00 00 [fa 16] 00 00 [57 1b] 04 00 [4d c5] 01 00  
 3e<16 68:[40 00][f0 04][c6 04][dc 00] 00 00 [13 00] 00 00  00 00  
+  
+
+## GT3 Pro Hardware, GT3_VCU_V3 (20250206)  
+the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
+can be read by pulling the RESET pad to GND, needed to tri-state the SPI CLK  
+  
+test pads for 3.3v, reset, swd, swck are labeled  
+  
+### control cable  
+6-pin julet in stalk to 8-pin connector on dash  
+  
+### connector on VCU
+color|label|label|color  
+-|-|-|-  
+black|G|X|  
+blue|12D|X|  
+white|KEY|12C|red  
+green|CAN-L|CAN-H|yellow  
+
+(if using an "extension cable" or "header", the colors will be different)  
+  
+red (12C) wire is switched and turns off when the vehicle is resting.  
+blue (12D) wire provides power to the VCU, stays on while resting, turns off when the vehicle is in deep-sleep.  
+  
+white (KEY) wire is pulled to ground by the power button, pulled to full battery voltage (~80 volts) via 100k when vehicle is off.  
+volt|state  
+-|-  
+3.2|dashboard is on  
+76|dashboard is off  
+16|vehicle is in deep-sleep  
+  
+(this "deep-sleep" reading might have just been capacitor? needs retest)  
   
