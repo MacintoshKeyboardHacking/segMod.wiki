@@ -1,7 +1,10 @@
 ## BLE  
+
 ### D1X_Core_Mainboard (MVT2)  
-connector: present on GT3 Pro, the same connector appears on G3 Max but usage unverified...  
-  
+on GT3/Pro: GT3_VCU_V3
+on G3/F3: G3F3_VCU_PVT_V1
+
+connector:    
 label|number|number|label  
 -|-|-|-  
 TX0 1.8v|10|9|RX0 1.8v  
@@ -15,11 +18,13 @@ GND|4|3|1WIRE idle 3.3v, pulsed to 0 by ??
 a low-power BT/BLE 5.3 dual-mode Bluetooth module, equipped
 with a Bluetooth SOC containing 4MB Flash and 512KB SRAM; the dual-core M33 processor operates up to 192MHz.
 
-48 pins, it lives on a carrier board with a LCD and is connected via a 10-pin header (laptop IDE pitch) to the VCU, either 'G3F3_VCU_PVT_V1' (20241119) in the Max G3 or 'GT3_VCU_V3' (20250206) in the GT3.  The ZT3 features the same SOC but it is integrated to the VCU board.  AliExpress ZT3 dashboards labeled 'ZT3_VCU_PVT V3' (20241107) have the BT100 unshielded.  
+48 pins, it lives on a carrier board with a LCD and is connected via a 10-pin header (laptop IDE pitch) to the VCU, either 'G3F3_VCU_PVT_V1' (20241119) in the Max G3 or 'GT3_VCU_V3' (20250206) in the GT3.  The ZT3 features the same SOC integrated to the VCU board.  AliExpress ZT3 dashboards labeled 'ZT3_VCU_PVT V3' (20241107) have the BT100 unshielded.  
+  
 
-Segway's FCCID for the NB-BT100 module used in numerous x3 series scooters is 2BD7T-IF0001  
   
 All GPIO levels only support 1.8 V, please pay attention to the voltage level matching  
+  
+Segway's FCCID for the NB-BT100 module used in numerous x3 series scooters is 2BD7T-IF0001  
   
 FCC hosted datasheet  
 https://fcc.report/FCC-ID/2BD7TIF0001/7036062.pdf  
@@ -31,10 +36,14 @@ the MCU appears to be a BES2600IUC https://www.bestechnic.com/en/article/83/75.h
 https://device.report/wifi/WFA120985  
 not quite the same chip datasheet: https://www.bestechnic.com/Uploads/keditor/file/20241011/20241011105539_55063.pdf  
   
+https://device.report/ninebot-changzhou-tech/nb-bt100  
   
+
+ 
 ### older models  
 a previous generation BLE (FCCID 2ALS8-KS0004) used Goodix GR5515IGND MCU, supported by https://github.com/goodix-ble/GR551x.SDK  
   
+
   
 ## Registers
 16:04 51=2-0-		status=booting, locked    
