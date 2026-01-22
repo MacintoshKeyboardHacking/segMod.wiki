@@ -140,6 +140,8 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
         +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
         +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
   
+        ( +b'\x8f\x12\xdb\x46\x04'  # added in vcu 1.2.2 )  
+  
         +b'\x9f\x6f\x41\x42\x01'  # 8 2wd icon  
         +b'\x98\x8d\xb2\x17\x01'  # 4 sabs on icon  
         +b'\x29\x0a\xbc\xcf\x01'  # 2 sdtc disabled icon  
