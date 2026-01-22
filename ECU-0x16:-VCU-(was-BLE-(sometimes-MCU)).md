@@ -166,6 +166,14 @@ This yields a response like
   
   
 more investigation is needed.  
+
+```
+vcu 1.2.0
+5a a5 bb 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 37 af  
+
+vcu 1.2.2
+5a a5 c0 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 8f 12 db 46 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 6c ad
+```
   
 ## patterns  
 some status isn't "clearly" communicated, it's a sequence of this that that this, other that that this... here's some examples.  
