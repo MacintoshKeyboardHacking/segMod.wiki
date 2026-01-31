@@ -31,6 +31,22 @@ volt|state
   
 (this "deep-sleep" reading might have just been capacitor? needs retest)  
   
+*********************
+## G3/F3 Hardware, G3F3_VCU_PVT_V1 (20241119)  
+  
+U1 flash  
+U2 Artery AT32F415CBT7  
+  
+U3 (8)  
+U4 (6) JWPEJ * 4735K   <=- ?  
+U5 (5)  
+  
+U6 (6) JWH5J * 4U24E		JOULWATT  
+U7 IMU?  
+U8 (8)	NS8002	audio amp  
+  
+---------------------  
+
   
 ## Registers  
   
