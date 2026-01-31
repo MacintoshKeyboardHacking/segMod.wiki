@@ -1,8 +1,39 @@
-
-## Config Registers  
   
-I went through the app and toggled every setting off and back on.  Here's what I logged:  
+## GT3 Pro Hardware, GT3_VCU_V3 (20250206)  
+the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
+can be read by pulling the RESET pad to GND, needed to tri-state the SPI CLK  
+https://www.puyasemi.com/download_path/数据手册/Flash/PY25Q64HA_Datasheet_V1.9.pdf  
+  
+test pads for 3.3v, reset, swd, swck are labeled  
+  
+### control cable  
+6-pin julet in stalk to 8-pin connector on dash  
+  
+### connector on VCU
+color|label|label|color  
+-|-|-|-  
+black|G|X|  
+blue|12D|X|  
+white|KEY|12C|red  
+green|CAN-L|CAN-H|yellow  
 
+(if using an extension cable or header, the colors will be different)  
+  
+red (12C) wire is switched and turns off when the vehicle is resting.  
+blue (12D) wire provides power to the VCU, stays on while resting, turns off when the vehicle is in deep-sleep.  
+  
+white (KEY) wire is pulled to ground by the power button, pulled to full battery voltage (~80 volts) via 100k when vehicle is off.  
+volt|state  
+-|-  
+3.2|dashboard is on  
+76|dashboard is off  
+16|vehicle is in deep-sleep  
+  
+(this "deep-sleep" reading might have just been capacitor? needs retest)  
+  
+  
+## Registers  
+  
      3e:16 1c=     - activated           				.... 1... .... ....  
 
      3e:16 1d=19-09- abnormality alert off				0... .... .... ....  
@@ -63,7 +94,6 @@ I went through the app and toggled every setting off and back on.  Here's what I
      3e:16 74=01-00-	alarm sensitivty standard  
      3e:16 74=00-00-	alarm sensitivity low  
   
-  
      3e:16 47=05-00-!	set eco=3mph  
      3e:16 47=19-00-!	set eco=16mph  
   
@@ -78,6 +108,45 @@ I went through the app and toggled every setting off and back on.  Here's what I
      3e:16 71=86-68-0-0-set pattern code lock LRRL  
   
      23:16 d2=d-0-	ambient light level sensor  
+
+     16:55 = battery %  
+     16:57 = throttle?  00 00 > b4 01   (0x01b4)  
+     16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
+  
+     16:5e-5f: ?? 0? ?? 0?  
+  
+     16:62 xx xx (ride timer that stops sometimes (when parked?))  
+     16:63 xx xx (ride timer that doesn't stop)  
+     16:66 xx xx ?? ?? (larger counter, absolute timer?)  
+  
+     16:68 xx xx ride timer starts 0  
+     16:69 xx xx faster ride timer starts 0  
+     16:6a xx xx mid speed timer starts 0  
+     16:6b 04/0e/18 01 -  
+  
+     16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"    
+  
+
+  
+3e<16 18: 0e 02  04 01  00 00  0f 60 [32 08] 0d 89  21 0b [01 00]  
+3e<16 18: 0e 02  04 01  00 00  0f 60  32 08  0d 89  21 0b  41 00  
+  
+3e<16 f8: 00 00  00 00 [10 b9] 05 00  00 00  00 00  00 00 [71 b3]  
+3e<16 f8: 00 00  00 00  30 d4  05 00  00 00  00 00  00 00  75 b3  
+  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  55 00  00 00  00 00  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  0f 00  
+3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  1e 00  
+  
+3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  9b 05  02 07  
+3e<16 58: 00 00  00 00  04 00  00 00  00 00  01 00  ec 02  a7 03  
+3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  54 07  2a 09  
+                       drivem  
+
+3e<16 60: 00 00  00 00 [fa 16] 00 00 [57 1b] 04 00 [4d c5] 01 00  
+3e<16 68:[40 00][f0 04][c6 04][dc 00] 00 00 [13 00] 00 00  00 00  
+  
+
 
 *******************************************
 ## Sent Messages  
@@ -110,7 +179,7 @@ I went through the app and toggled every setting off and back on.  Here's what I
      16:23 25=11-4-		display pattern unlock thing  
 
 ## Subscribed Parameters  
-
+  
 here's how the stock BLE subscribes to realtime parameters. The only part I've really decoded is that the last field indicates the "width" of the response, 16 bit, 8 bit, down to nibbles and flags.  
   
 foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
@@ -160,7 +229,6 @@ foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'
         +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
         +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
         +b'\x??\x??')  
-  
   
   
 This yields a response like  
@@ -213,74 +281,4 @@ motion clear:
   
 *************
 
-## Registers  
-  
-  
-16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"  
-
-16:55 = battery %  
-16:57 = throttle?  00 00 > b4 01   (0x01b4)  
-16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
-  
-16:5e-5f: ?? 0? ?? 0?  
-  
-16:62 xx xx (ride timer that stops sometimes (when parked?))  
-16:63 xx xx (ride timer that doesn't stop)  
-16:66 xx xx ?? ?? (larger counter, absolute timer?)  
-  
-16:68 xx xx ride timer starts 0  
-16:69 xx xx faster ride timer starts 0  
-16:6a xx xx mid speed timer starts 0  
-  
-16:6b 04/0e/18 01 -  
-  
-3e<16 18: 0e 02  04 01  00 00  0f 60 [32 08] 0d 89  21 0b [01 00]  
-3e<16 18: 0e 02  04 01  00 00  0f 60  32 08  0d 89  21 0b  41 00  
-  
-3e<16 f8: 00 00  00 00 [10 b9] 05 00  00 00  00 00  00 00 [71 b3]  
-3e<16 f8: 00 00  00 00  30 d4  05 00  00 00  00 00  00 00  75 b3  
-  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  55 00  00 00  00 00  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  0f 00  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  1e 00  
-  
-3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  9b 05  02 07  
-3e<16 58: 00 00  00 00  04 00  00 00  00 00  01 00  ec 02  a7 03  
-3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  54 07  2a 09  
-                       drivem  
-
-3e<16 60: 00 00  00 00 [fa 16] 00 00 [57 1b] 04 00 [4d c5] 01 00  
-3e<16 68:[40 00][f0 04][c6 04][dc 00] 00 00 [13 00] 00 00  00 00  
-  
-
-## GT3 Pro Hardware, GT3_VCU_V3 (20250206)  
-the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
-can be read by pulling the RESET pad to GND, needed to tri-state the SPI CLK  
-  
-test pads for 3.3v, reset, swd, swck are labeled  
-  
-### control cable  
-6-pin julet in stalk to 8-pin connector on dash  
-  
-### connector on VCU
-color|label|label|color  
--|-|-|-  
-black|G|X|  
-blue|12D|X|  
-white|KEY|12C|red  
-green|CAN-L|CAN-H|yellow  
-
-(if using an "extension cable" or "header", the colors will be different)  
-  
-red (12C) wire is switched and turns off when the vehicle is resting.  
-blue (12D) wire provides power to the VCU, stays on while resting, turns off when the vehicle is in deep-sleep.  
-  
-white (KEY) wire is pulled to ground by the power button, pulled to full battery voltage (~80 volts) via 100k when vehicle is off.  
-volt|state  
--|-  
-3.2|dashboard is on  
-76|dashboard is off  
-16|vehicle is in deep-sleep  
-  
-(this "deep-sleep" reading might have just been capacitor? needs retest)  
   
