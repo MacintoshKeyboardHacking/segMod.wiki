@@ -47,6 +47,42 @@ U8 (8)	NS8002	audio amp
   
 ---------------------  
 
+## notes
+```
+commands  
+  
+./sendcmd.py 5aa5023e16790001002fff		turn on  
+./sendcmd.py 5aa5023e16790002002eff		turn off  
+  
+./sendcmd.py 5aa5023e165600000053ff		un-break scooter (turns on)  
+./sendcmd.py 5aa5023e165600010052ff		completely break scooter  
+
+write:
+../../myBLE2/sendcmd.py 5aa5 02 3f16 02 4b00005bff - resets charging
+
+TX: 5a a5 02 3f 16 02 3d 00 00 69 ff  - turn on?
+
+5a a5 02 3e 16 79 00 02 00 2e ff		off
+5a a5 02 3e 16 79 00 01 00 2f ff		on
+
+5a a5 02 3e 07 7a 00 00 01 3d ff		deep sleep
+5a a5 00 07 3e fa 00 c0 fe			confirm
+
+
+registers consistently slow to respond:
+     16 TX: 5a a5 02 3f 16 02 49 05 00 58 ff
+     19 TX: 5a a5 02 3f 16 02 5a 02 00 4a ff
+     19 TX: 5a a5 02 3f 16 02 a5 00 00 01 ff
+     20 TX: 5a a5 02 3f 16 02 c8 47 31 66 fe
+
+0x4b not readable when off (no response)
+
+     11 5a a5 02 23 16 02 84 01 00 3d ff 
+
+    134 5a a5 02 23 16 02 2e 01 00 93 ff  HB "phase"
+    147 5a a5 02 23 16 02 2e 00 00 94 ff  HB "phase"
+
+``` 
   
 ## Registers  
   
