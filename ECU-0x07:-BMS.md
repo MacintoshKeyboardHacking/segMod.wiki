@@ -8,6 +8,24 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
   
   
 ## Registers
+
+07:82 = "85%" - set charge point?  
+07:8a = 2.824 volts, "extreme discharge?"  
+07:8b = 0, "??? extreme discharge time???"  
+07:8c = pack voltage x 100  
+07:8d = battery IN watts  
+07:8e = % capacity (100)  
+07:8f = % charged  
+07:ce = percentage...  
+  
+07:f9 = pack temperature  
+  
+07:94 = charge minutes remaining  
+  
+07:96-9d = 8 cell temps  
+07:a0-b3 = 20 cell volts  
+  
+
         07 00: 00 00  07 00  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  
         07 08: ?? ??  00 00  7c 32  00 00  04 00  01 00  04 01  00 00  
   
@@ -98,17 +116,3 @@ not much so far, just reads and writes.
 5a a5 04 3e 07 07 00 00 e3 00 00 cc fe  
 5a a5 00 07 3e 0b 00 af ff  
 
-
-
-
-### crap  
-
-hexdump -C alllog.bin|cut -d\  -f3-10,12-20|tr -d \\n|sed -e "s/5a a5\ /\\n5a a5 /g"|sed -e "s/\ $//  
-" -e "s/\ $//" > text2  
-
-
-for a in {00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,88,90,98,a0,a8,b0,b8,c0,c8,d0,d8,e0,e8,f0,f8}; do echo "grep -e \"<07 $a:\" textie|uniq -c > textie-07.$a";done|bash  
-for c in {00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,88,90,98,a0,a8,b0,b8,c0,c8,d0,d8,e0,e8,f0,f8}; do cat textie.$c |sed -e s/^.*3e\<// -e s/\ \ /\ /g > b; echo $c; for a in {2,4,6,8,10,12,14,16}; do b=$[$a+1];echo -n $a; cut -d\  -f $a-$b ./b|uniq -c|head -n1; done ; echo ; done  
-for c in {00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,88,90,98,a0,a8,b0,b8,c0,c8,d0,d
-8,e0,e8,f0,f8}; do cat textie-07.$c |sed -e s/^.*3e\<// -e s/\ \ /\ /g > b; echo $c; for a in {2,4,6,8,10,12,14,16}; do echo -n $a; cut -d\  -f $[$a+1]-$  
-[$a+2] ./b|uniq -c|wc; done ; echo ; done
