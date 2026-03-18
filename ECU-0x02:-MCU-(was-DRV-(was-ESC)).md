@@ -6,6 +6,8 @@ Only accessible while the scooter is on
 
 
 *** registers  
+MCU version: 0x19  
+
   
                                                          throttle?  amps*10?  speed?  
       3 3e<02 20: 00 00  00 00  00 00  00 00  00 00  00 00  bb 00  00 00  
