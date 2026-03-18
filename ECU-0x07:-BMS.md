@@ -4,26 +4,43 @@ I'm scared to tamper with MY battery, but these SALE-SAMOKAT Russians don't give
   
 Looks like "business as usual" with STMicro architecture... with careful measuring it should be possible to drill a hole through the case and hit the STlink pads accurately, avoiding a dangerous and damaging disassembly, but let's hope that doesn't become necessary... I'd rather maintain any and all Segway safety measures.  
 
-I haven't verified the connection between the MCU and BMS yet.  Previous generations used a TX/RX UART pair, but previous generations also used 1-wire UART for the control cable to VCU and with "3 series" that's now CANbus.  
+I haven't verified the connection between the MCU and BMS yet.  Previous generations used a TX/RX UART pair, but previous generations also used 1-wire UART for the control cable to VCU and with the x3 series that's now CANbus.  
   
   
 ## Registers
 
-07:82 = "85%" - set charge point?  
-07:8a = 2.824 volts, "extreme discharge?"  
-07:8b = 0, "??? extreme discharge time???"  
-07:8c = pack voltage x 100  
-07:8d = battery IN watts  
-07:8e = % capacity (100)  
-07:8f = % charged  
-07:ce = percentage...  
+0e: reported BMS version  
+10: # of Series  
+11: nominal voltage x10  
   
-07:f9 = pack temperature  
+59: charge cycles  
+5a: mAh total capacity  
+5b: mAH battery remaining  
   
-07:94 = charge minutes remaining  
+82 = "85%" - set charge point?  
+89:  
+8a: battery health (ie: remaining cap 29670mAh /10)  
+8b = 0, "??? extreme discharge time???"  
+8c: voltage *100  
+8d: current  
+8e: full charge % capcity/health  
+8f: current charge (0xCE: alternate, higher charge?)  
   
-07:96-9d = 8 cell temps  
-07:a0-b3 = 20 cell volts  
+94 = charge minutes remaining  
+95: total output capacity Ah???  
+  
+96-9d = 8 cell temps  
+a0-b3 = 20 cell volts  
+  
+e1..e4  
+f5..f8  
+
+f9: overall temp  
+
+
+
+
+
   
 
         07 00: 00 00  07 00  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  ?? ??  
@@ -46,8 +63,8 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
         07 48: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
         07 50: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  e8 03  
                                                                 1000  
-                            WH fcty WH remain
-        07 58: 00 00  08 00  b8 0b [d0 02] 00 00  00 00  00 00  00 00  WH remaining?
+                            WH fcty WH remain  
+        07 58: 00 00  08 00  b8 0b [d0 02] 00 00  00 00  00 00  00 00  WH remaining?  
         07 58: 00 00  08 00  b8 0b  f6 09  00 00  00 00  00 00  00 00  charged to 85%  
 
         07 60: 00 00  00 00  00 00  00 00  00 00  00 00  00 00  00 00  
@@ -107,11 +124,8 @@ I haven't verified the connection between the MCU and BMS yet.  Previous generat
    6 3e<07 f0: e8 03  00 00  00 05  e6 04  00 00  00 00  00 00  00 00  
 
   
-        07 f8: 00 00 [1b 00] 00 00  00 00  00 00  00 00  00 00  5a 5a  battery external temp  
-  
-  
 ## commands  
-not much so far, just reads and writes.  
+not much so far, just reads and writes and FW updates.  
   
 5a a5 04 3e 07 07 00 00 e3 00 00 cc fe  
 5a a5 00 07 3e 0b 00 af ff  
