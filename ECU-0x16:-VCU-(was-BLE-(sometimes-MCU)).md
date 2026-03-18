@@ -1,10 +1,10 @@
   
 ## GT3 Pro Hardware, GT3_VCU_V3 (20250206)  
 the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
-can be read by pulling the RESET pad to GND, needed to tri-state the SPI CLK  
+can be read in-circuit by pulling the RESET pad to GND (needed to tri-state the SPI CLK)  
 https://www.puyasemi.com/download_path/数据手册/Flash/PY25Q64HA_Datasheet_V1.9.pdf  
   
-test pads for 3.3v, reset, swd, swck are labeled  
+SWD test pads for 3.3v, reset, swd, swck are labeled  
   
 ### control cable  
 6-pin julet in stalk to 8-pin connector on dash  
@@ -17,7 +17,7 @@ blue|12D|X|
 white|KEY|12C|red  
 green|CAN-L|CAN-H|yellow  
 
-(if using an extension cable or header, the colors will be different)  
+(if using an extension cable or header, colors will be different)  
   
 red (12C) wire is switched and turns off when the vehicle is resting.  
 blue (12D) wire provides power to the VCU, stays on while resting, turns off when the vehicle is in deep-sleep.  
@@ -176,7 +176,16 @@ registers consistently slow to respond:
      16:6a xx xx mid speed timer starts 0  
      16:6b 04/0e/18 01 -  
   
-     16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"    
+     16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"  
+  
+     17: reported VCU version
+     62: 32bit ride time?
+     64: 32bit power time
+     69: 32bit? ride time? counting up
+
+     6b: temp c * 10
+     d2: light sensor level from BLE
+
   
 
   
@@ -228,7 +237,6 @@ registers consistently slow to respond:
      16:23 d5=c-0-		cruise?  
   
      16:23 25=13-00-		(scheduled charging off?)  
-     16:23 25=11-4-		display pattern unlock thing  
 
 ## Subscribed Parameters  
   
