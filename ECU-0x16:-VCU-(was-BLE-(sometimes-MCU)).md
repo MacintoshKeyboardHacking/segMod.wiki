@@ -45,17 +45,26 @@ U6 (6) JWH5J * 4U24E		JOULWATT
 U7 IMU?  
 U8 (8)	NS8002	audio amp  
   
+  
+  
+  
+*********************
+## ZT3/E3 Hardware, more info needed  
+I found it interesting, ZT3 VCU pictures I've seen do not have an SPI flash chip...  
+  
+
+
 ---------------------  
 
-## notes
+## notes  
 ```
-commands  
+POC shell commands  
   
-./sendcmd.py 5aa5023e16790001002fff		turn on  
+./sendcmd.py 5aa5023e16790001002fff		turn scooter on, may need to send twice    
 ./sendcmd.py 5aa5023e16790002002eff		turn off  
   
-./sendcmd.py 5aa5023e165600000053ff		un-break scooter (turns on)  
-./sendcmd.py 5aa5023e165600010052ff		completely break scooter  
+./sendcmd.py 5aa5023e165600010052ff		completely break scooter?  
+./sendcmd.py 5aa5023e165600000053ff		? un-break scooter (turns on)  
 
 write:
 ../../myBLE2/sendcmd.py 5aa5 02 3f16 02 4b00005bff - resets charging
@@ -85,6 +94,7 @@ registers consistently slow to respond:
 ``` 
   
 ## Registers  
+(update: see also myBLE4/xregs.h)  
   
      3e:16 1c=     - activated           				.... 1... .... ....  
 
