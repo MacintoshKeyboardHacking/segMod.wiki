@@ -1,9 +1,15 @@
+## bluetooth protocol documentation  
+regarding Bluetooth and protocol documentation, I highly recommend https://nootnooot.codeberg.page/segway-ninebot-ble/  
+the author's focus appears to be Segway's eMoped products (not available in the US, otherwise I'd buy one!) but the communication protocol is the same.  
+  
+  
+(the following is largely obsolete)
 ## ninebot protocol packet format
 0x5a,0xa5|len|src|dst|cmd|idx|data|crc lo,hi
 -|-|-|-|-|-|-|-
 -|1|3e|20|1|10|1a|?? ??
-
-
+  
+  
 ## commands
 
 cmd|function|data|
