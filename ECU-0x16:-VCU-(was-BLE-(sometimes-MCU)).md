@@ -52,9 +52,12 @@ U8 (8)	NS8002	audio amp
 ## ZT3/E3 Hardware, more info needed  
 I found it interesting, ZT3 VCU pictures I've seen do not have an SPI flash chip...  
   
-
-
 ---------------------  
+
+## Registers
+  
+everything below is "obsolete", best to refer to myBLE4/x3regs.h https://github.com/MacintoshKeyboardHacking/segMod/blob/main/myBLE4/x3regs.h
+
 
 ## notes  
 ```
