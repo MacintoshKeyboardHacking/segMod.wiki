@@ -1,5 +1,5 @@
   
-## GT3 Pro Hardware, GT3_VCU_V3 (20250206)  
+## GT3 Hardware, GT3_VCU_V3 (20250206)  
 the flash chip, PY25064HA, is directly connected to the AT32 series MCU, and  
 can be read in-circuit by pulling the RESET pad to GND (needed to tri-state the SPI CLK)  
 https://www.puyasemi.com/download_path/数据手册/Flash/PY25Q64HA_Datasheet_V1.9.pdf  
@@ -45,15 +45,16 @@ U6 (6) JWH5J * 4U24E		JOULWATT
 U7 IMU?  
 U8 (8)	NS8002	audio amp  
   
-  
-  
+      
+*********************
+## ZT3 Hardware, ZT3_VCU_PVT_V3 (20241107)  
+
+AT32 CPU  
+SPI flash  
+1044AV CANbus interface  
+TM1629A LED control driver  
   
 *********************
-## ZT3/E3 Hardware, more info needed  
-I found it interesting, ZT3 VCU pictures I've seen do not have an SPI flash chip...  
-  
----------------------  
-
 ## Registers
   
 everything below is "obsolete", best to refer to myBLE4/x3regs.h https://github.com/MacintoshKeyboardHacking/segMod/blob/main/myBLE4/x3regs.h
@@ -80,19 +81,6 @@ TX: 5a a5 02 3f 16 02 3d 00 00 69 ff  - turn on?
 5a a5 02 3e 07 7a 00 00 01 3d ff		deep sleep
 5a a5 00 07 3e fa 00 c0 fe			confirm
 
-
-registers consistently slow to respond:
-     16 TX: 5a a5 02 3f 16 02 49 05 00 58 ff
-     19 TX: 5a a5 02 3f 16 02 5a 02 00 4a ff
-     19 TX: 5a a5 02 3f 16 02 a5 00 00 01 ff
-     20 TX: 5a a5 02 3f 16 02 c8 47 31 66 fe
-
-0x4b not readable when off (no response)
-
-     11 5a a5 02 23 16 02 84 01 00 3d ff 
-
-    134 5a a5 02 23 16 02 2e 01 00 93 ff  HB "phase"
-    147 5a a5 02 23 16 02 2e 00 00 94 ff  HB "phase"
 
 ``` 
   
@@ -177,50 +165,6 @@ registers consistently slow to respond:
      16:55 = battery %  
      16:57 = throttle?  00 00 > b4 01   (0x01b4)  
      16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
-  
-     16:5e-5f: ?? 0? ?? 0?  
-  
-     16:62 xx xx (ride timer that stops sometimes (when parked?))  
-     16:63 xx xx (ride timer that doesn't stop)  
-     16:66 xx xx ?? ?? (larger counter, absolute timer?)  
-  
-     16:68 xx xx ride timer starts 0  
-     16:69 xx xx faster ride timer starts 0  
-     16:6a xx xx mid speed timer starts 0  
-     16:6b 04/0e/18 01 -  
-  
-     16:da-df (12 bytes) Sharkboy-J's fix_vcu reports this location as "the key"  
-  
-     17: reported VCU version
-     62: 32bit ride time?
-     64: 32bit power time
-     69: 32bit? ride time? counting up
-
-     6b: temp c * 10
-     d2: light sensor level from BLE
-
-  
-
-  
-3e<16 18: 0e 02  04 01  00 00  0f 60 [32 08] 0d 89  21 0b [01 00]  
-3e<16 18: 0e 02  04 01  00 00  0f 60  32 08  0d 89  21 0b  41 00  
-  
-3e<16 f8: 00 00  00 00 [10 b9] 05 00  00 00  00 00  00 00 [71 b3]  
-3e<16 f8: 00 00  00 00  30 d4  05 00  00 00  00 00  00 00  75 b3  
-  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  55 00  00 00  00 00  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  0f 00  
-3e<16 50: 00 00  00 00  00 00  00 00  00 00  11 00  00 00  1e 00  
-  
-3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  9b 05  02 07  
-3e<16 58: 00 00  00 00  04 00  00 00  00 00  01 00  ec 02  a7 03  
-3e<16 58: 00 00  00 00  01 00  00 00  00 00  01 00  54 07  2a 09  
-                       drivem  
-
-3e<16 60: 00 00  00 00 [fa 16] 00 00 [57 1b] 04 00 [4d c5] 01 00  
-3e<16 68:[40 00][f0 04][c6 04][dc 00] 00 00 [13 00] 00 00  00 00  
-  
-
 
 *******************************************
 ## Sent Messages  
