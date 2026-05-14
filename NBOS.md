@@ -1,3 +1,5 @@
+This output captured from a GT3 Pro running BLE 0.4.4  
+
 ```
 NBOS >data
 000 -> auto_hold(1): 0
