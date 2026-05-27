@@ -55,6 +55,111 @@ SPI flash
 TM1629A LED control driver  
   
 *********************
+## Subscribed Parameters  
+  
+here's how the stock GT3Pro (F3/G3/GT3) BLE subscribe to realtime parameters. The only part I've really decoded is that the last field indicates the "width" of the response, 16 bit, 8 bit, down to nibbles and flags.  ZT3 does not subscribe, LED display is drived directly by VCU  
+  
+foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
+  
+        +b'\x89\x52\x76\x7e\x10'    # HH - acceleration intensity?
+        +b'\x89\x7a\xaa\xdd\x10'    # miles to zero in current mode  
+        +b'\xc5\x0a\x44\xac\x10'   # trip distance?
+        +b'\xb3\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xb2\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xad\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xac\xd1\xdd\xa3\x10'   "00 00"
+        +b'\xaf\xd1\xdd\xa3\x10'   "00 00"
+        +b'\x44\x6c\xe5\x6f\x10'    # MPH  
+        +b'\xae\x48\x4a\xad\x10'   "00 05"
+        +b'\x9e\xf9\x96\x90\x10'   "01 00"
+        +b'\xe4\x65\x9b\x9c\x10'    # HH boostgauge (0xc8=200), LL 06 in 2wd race boost, 0 otherwise
+                                    # LL is 0<>6 as HH is 0<>c8(100*2)....  "0100" (hh=1 ll=0): "enable boost fail"
+        +b'\x92\x00\x9a\x22\x10'  
+  
+        +b'\x64\xd0\xf6\xa4\x08'    # battery percent bar  
+        +b'\x12\x45\x6a\x61\x08'    # battery background gauge  
+        +b'\x70\xe0\xe2\xb3\x08'    # battery percent ?  
+        +b'\x8a\x38\x99\xe7\x08'    "00"
+  
+        +b'\xda\xb2\x89\x86\x04'    # H:charging (1=charging, 2=flash charging)
+        +b'\xa1\x24\x01\x7e\x04'    # L:mode (1=walk, 2=eco, 3=sport, 4=race)  
+        +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
+        +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
+  
+        ( +b'\x8f\x12\xdb\x46\x04'  # added in vcu 1.2.2 )  
+  
+        +b'\x9f\x6f\x41\x42\x01'  # 8 2wd icon  
+        +b'\x98\x8d\xb2\x17\x01'  # 4 sabs on icon  
+        +b'\x29\x0a\xbc\xcf\x01'  # 2 sdtc disabled icon  
+        +b'\xcc\xba\xe7\x88\x01'  # 1 "trip" (vs odo)  
+        +b'\xe5\xe9\x99\x0c\x01'  # 8 imperial set, metric clear
+        +b'\x61\xe9\x41\x18\x01'  # 4 TCS disabled icon  
+        +b'\x8a\xa8\xb5\x16\x01'  # 2 vehicle is parked  
+        +b'\xb3\xd7\xef\x70\x01'  # 1 RBS active
+  
+        +b'\x03\x26\x1a\x75\x01'  # 8 "caution brake now" impact warning  
+        +b'\x39\xb0\xbf\x06\x01'  # 4 anti bumping on  
+        +b'\x3b\x26\xe8\x20\x01'  # 2 downhill assist on  
+        +b'\x55\x25\x1a\x7f\x01'  # 1 uphill pushing on  
+        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"illpark mode enable  
+        +b'\x6b\x64\x4e\xac\x01'  # ?
+        +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
+        +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
+        +b'\x??\x??')  
+  
+  
+This yields a response like  
+        16:23 fe=01 00 00 1b 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 c8 06 00 00 53 53 53 00 04 00 fa 00  
+  
+  
+more investigation is needed.  
+
+```
+gt3pro vcu 1.2.0
+5a a5 bb 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 37 af  
+  
+gt3pro vcu 1.2.2
+5a a5 c0 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 8f 12 db 46 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 6c ad  
+  
+f3 vcu
+                     01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 a3 54 fa 8a 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 8f 12 db 46 04 03 26 1a 75 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 39 b0 bf 06 01  
+```
+  
+## patterns  
+some status isn't "clearly" communicated, it's a sequence of this that that this, other that that this... here's some examples.  
+  
+abnormality alert, first touch  
+	16:23 62=00 00  
+	16:23 d3=08 00 00 00  
+	16:23 d3=08 00 00 00  
+	16:23 62=00 00  
+  
+touched again, soon after, warning display  
+16:23 62=00 00  
+16:23 62=00 00  
+16:23 25=05 00  
+16:23 25=05 00  
+  
+motion stopped:  
+16:23 62=00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 62=00 00  
+16:4 51=00 00  
+16:4 51=00 00  
+16:23 25=00 00  
+16:23 25=00 00  
+  
+  
+motion clear:  
+16:23 25=00 00  
+16:23 d3=08 00 00 00  
+16:23 d3=08 00 00 00  
+16:23 62=00 00  
+  
+  
+************
 ## Registers
   
 everything below is "obsolete", best to refer to myBLE4/x3regs.h https://github.com/MacintoshKeyboardHacking/segMod/blob/main/myBLE4/x3regs.h
@@ -195,107 +300,3 @@ TX: 5a a5 02 3f 16 02 3d 00 00 69 ff  - turn on?
   
      16:23 25=13-00-		(scheduled charging off?)  
 
-## Subscribed Parameters  
-  
-here's how the stock BLE subscribes to realtime parameters. The only part I've really decoded is that the last field indicates the "width" of the response, 16 bit, 8 bit, down to nibbles and flags.  
-  
-foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
-  
-        +b'\x89\x52\x76\x7e\x10'    # HH - acceleration intensity?
-        +b'\x89\x7a\xaa\xdd\x10'    # miles to zero in current mode  
-        +b'\xc5\x0a\x44\xac\x10'   # trip distance?
-        +b'\xb3\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xb2\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xad\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xac\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xaf\xd1\xdd\xa3\x10'   "00 00"
-        +b'\x44\x6c\xe5\x6f\x10'    # MPH  
-        +b'\xae\x48\x4a\xad\x10'   "00 05"
-        +b'\x9e\xf9\x96\x90\x10'   "01 00"
-        +b'\xe4\x65\x9b\x9c\x10'    # HH boostgauge (0xc8=200), LL 06 in 2wd race boost, 0 otherwise
-                                    # LL is 0<>6 as HH is 0<>c8(100*2)....  "0100" (hh=1 ll=0): "enable boost fail"
-        +b'\x92\x00\x9a\x22\x10'  
-  
-        +b'\x64\xd0\xf6\xa4\x08'    # battery percent bar  
-        +b'\x12\x45\x6a\x61\x08'    # battery background gauge  
-        +b'\x70\xe0\xe2\xb3\x08'    # battery percent ?  
-        +b'\x8a\x38\x99\xe7\x08'    "00"
-  
-        +b'\xda\xb2\x89\x86\x04'    # H:charging (1=charging, 2=flash charging)
-        +b'\xa1\x24\x01\x7e\x04'    # L:mode (1=walk, 2=eco, 3=sport, 4=race)  
-        +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
-        +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
-  
-        ( +b'\x8f\x12\xdb\x46\x04'  # added in vcu 1.2.2 )  
-  
-        +b'\x9f\x6f\x41\x42\x01'  # 8 2wd icon  
-        +b'\x98\x8d\xb2\x17\x01'  # 4 sabs on icon  
-        +b'\x29\x0a\xbc\xcf\x01'  # 2 sdtc disabled icon  
-        +b'\xcc\xba\xe7\x88\x01'  # 1 "trip" (vs odo)  
-        +b'\xe5\xe9\x99\x0c\x01'  # 8 imperial set, metric clear
-        +b'\x61\xe9\x41\x18\x01'  # 4 TCS disabled icon  
-        +b'\x8a\xa8\xb5\x16\x01'  # 2 vehicle is parked  
-        +b'\xb3\xd7\xef\x70\x01'  # 1 RBS active
-  
-        +b'\x03\x26\x1a\x75\x01'  # 8 "caution brake now" impact warning  
-        +b'\x39\xb0\xbf\x06\x01'  # 4 anti bumping on  
-        +b'\x3b\x26\xe8\x20\x01'  # 2 downhill assist on  
-        +b'\x55\x25\x1a\x7f\x01'  # 1 uphill pushing on  
-        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"illpark mode enable  
-        +b'\x6b\x64\x4e\xac\x01'  # ?
-        +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
-        +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
-        +b'\x??\x??')  
-  
-  
-This yields a response like  
-        16:23 fe=01 00 00 1b 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 c8 06 00 00 53 53 53 00 04 00 fa 00  
-  
-  
-more investigation is needed.  
-
-```
-vcu 1.2.0
-5a a5 bb 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 37 af  
-
-vcu 1.2.2
-5a a5 c0 23 16 02 fd 01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 8f 12 db 46 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 03 26 1a 75 01 39 b0 bf 06 01 3b 26 e8 20 01 55 25 1a 7f 01 2b 71 39 f7 01 6b 64 4e ac 01 19 bd 86 00 01 1a 93 7d 0c 01 6c ad
-```
-  
-## patterns  
-some status isn't "clearly" communicated, it's a sequence of this that that this, other that that this... here's some examples.  
-  
-abnormality alert, first touch  
-	16:23 62=00 00  
-	16:23 d3=08 00 00 00  
-	16:23 d3=08 00 00 00  
-	16:23 62=00 00  
-  
-touched again, soon after, warning display  
-16:23 62=00 00  
-16:23 62=00 00  
-16:23 25=05 00  
-16:23 25=05 00  
-  
-motion stopped:  
-16:23 62=00 00  
-16:23 d3=08 00 00 00  
-16:23 d3=08 00 00 00  
-16:23 d3=08 00 00 00  
-16:23 62=00 00  
-16:4 51=00 00  
-16:4 51=00 00  
-16:23 25=00 00  
-16:23 25=00 00  
-  
-  
-motion clear:  
-16:23 25=00 00  
-16:23 d3=08 00 00 00  
-16:23 d3=08 00 00 00  
-16:23 62=00 00  
-  
-  
-*************
-
-  
