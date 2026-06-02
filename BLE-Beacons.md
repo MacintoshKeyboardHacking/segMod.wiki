@@ -49,39 +49,37 @@ Max|0x24|0x02|0|0|0|xx|
 
 https://nootnooot.codeberg.page/segway-ninebot-ble/devices/
 lists current "HW IDs" (in decimal)
-
-
-
-0x01 0x06
-0x09 1EFBA2222R2006
-0xFF 0x4E43 0103 020000 F9
-0x07 0x9ECADC240EE5A9E093F3A3B50100406E
-
-
-0x1801	Generic Attribute
-0x1804	Tx Power
-87290102-3c51-43b1-a1a9-11b9dc38478b	Acessory Information Service
-0xfd44	Find My Network Service
-
-6e400001-b5a3-f393-e0a9-e50e24dcca9e	Nordic UART Service
- 6e400002-b5a3-f393-e0a9-e50e24dcca9e	 RX: Write, Write-NR
- 6e400003-b5a3-f393-e0a9-e50e24dcca9e	 TX: Notify
-  0x2902	CCC
-
-6e400001-0000-0000-006e-696e65626f74	Unknown Service
- 6e400002-0000-0000-006e-696e65626f74	?: Write, Write-NR
- 6e400003-0000-0000-006e-696e65626f74	?: Write, Write-NR
- 6e400004-0000-0000-006e-696e65626f74	?: Notify
-  0x2902	CCC
- 6e400005-0000-0000-006e-696e65626f74	?: Write, Write-NR
- 6e400006-0000-0000-006e-696e65626f74	?: Notify
-  0x2902	CCC
-
-6e400001-0000-0000-0070-6a6f66637075	Unknown Service
- 6e400002-0000-0000-0070-6a6f66637075	 ?: Write, Write-NR
- 6e400003-0000-0000-0070-6a6f66637075	 ?: Notify
-  0x2902	CCC
-
-61751276-fdd6-11ed-be56-0242ac120002	Unknown Service
-
-
+  
+  
+0x01 0x06  
+0x09 1EFBA2222R2006  
+0xFF 0x4E43 0103 020000 F9  
+0x07 0x9ECADC240EE5A9E093F3A3B50100406E  
+  
+  
+0x1801	Generic Attribute  
+0x1804	Tx Power  
+87290102-3c51-43b1-a1a9-11b9dc38478b	Acessory Information Service  
+0xfd44	Find My Network Service  
+  
+6e400001-b5a3-f393-e0a9-e50e24dcca9e	Nordic UART Service  
+ 6e400002-b5a3-f393-e0a9-e50e24dcca9e	 RX: Write, Write-NR  
+ 6e400003-b5a3-f393-e0a9-e50e24dcca9e	 TX: Notify  
+  0x2902	CCC  
+  
+6e400001-0000-0000-006e-696e65626f74	Unknown Service  
+ 6e400002-0000-0000-006e-696e65626f74	?: Write, Write-NR  
+ 6e400003-0000-0000-006e-696e65626f74	?: Write, Write-NR  
+ 6e400004-0000-0000-006e-696e65626f74	?: Notify  
+  0x2902	CCC  
+ 6e400005-0000-0000-006e-696e65626f74	?: Write, Write-NR  
+ 6e400006-0000-0000-006e-696e65626f74	?: Notify  
+  0x2902	CCC  
+  
+6e400001-0000-0000-0070-6a6f66637075	Unknown Service  
+ 6e400002-0000-0000-0070-6a6f66637075	 ?: Write, Write-NR  
+ 6e400003-0000-0000-0070-6a6f66637075	 ?: Notify  
+  0x2902	CCC  
+  
+61751276-fdd6-11ed-be56-0242ac120002	Unknown Service  
+  
