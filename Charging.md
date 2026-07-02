@@ -10,7 +10,7 @@ https://www.amc.tech/products-detail/i-157.html
 
 FMD FT61E145
 https://www.weixiaoic.com/uploads/soft/20250620/1-250620110619330.pdf
-* 8-bit PIC-like clone, TFT61F145 utilizes a four-wire programming interface (VCC, GND, ICSPDAT, ICSPCLK).
+* 8-bit PIC-like clone, FT61F145 utilizes a four-wire programming interface (VCC, GND, ICSPDAT, ICSPCLK).
 
 3PEAK 358A
 analog op-amp, LM358 comparable
