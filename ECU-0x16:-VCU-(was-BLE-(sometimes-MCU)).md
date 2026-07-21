@@ -55,64 +55,87 @@ SPI flash
 TM1629A LED control driver  
   
 *********************
-## Subscribed Parameters  
+## Registers  
+(updates... see also myBLE4/xregs.h)  
+The basic layout is each ECU has an address space of 256 16bit registers.  Some data values are wider (ie: serial number) and span multiple registers.  Many registers can only be set to "in range" values, or are used to trigger functions.  An interesting (readonly) group are the "FunDisplayBool" series; these are read by the official app to control access to scooter features.  ie:  
+
+```
+const byte VCU_FunDisplayBool = 0x1B;
+const byte VCU_FunDisplayBool_AutoHeadlight = (1 << 14);  // app
+const byte VCU_FunDisplayBool_BrakeFlash = (1 << 13);     // app: brake flashing
+const byte VCU_FunDisplayBool_DisableRace = (1 << 4);     // app, disable race speed mode?
+const byte VCU_FunDisplayBool_TCS = (1 << 3);             // app
+const byte VCU_FunDisplayBool_Location = (1 << 1);        // app: vehicle location
+const byte VCU_FunDisplayBool2 = 0x30;
+const byte VCU_FunDisplayBool2_CanDisableWalk = (1 << 15);    // app: can disable walk speed
+const byte VCU_FunDisplayBool2_ShowLabs = (1 << 13);          // app: show labs
+const byte VCU_FunDisplayBool2_DisableZeroStart = (1 << 12);  // app: disable zero start
+const byte VCU_FunDisplayBool2_SignalSound = (1 << 5);        // app: Direction Indicator sound
+const byte VCU_FunDisplayBool2_ShowLabsSABS = (1 << 1);       // app: show labs SABS
+
+const byte VCU_FunDisplayBool3 = 0x31;                 // airlock
+const byte VCU_FunDisplayBool3_DashData = (1 << 14);   // app: temp, power, time datas
+const byte VCU_FunDisplayBool3_FoldPwrOff = (1 << 1);  // app: Power off after Folding
+
+const byte VCU_FunDisplayBool5 = 0x33;
+const byte VCU_FunDisplayBool5_PushAssist = (1 << 5);      // app: Uphill Push Assist
+const byte VCU_FunDisplayBool5_ControlAssist = (1 << 4);   // app: Control Recapture Assist
+const byte VCU_FunDisplayBool5_UphillAssist = (1 << 3);    // app: Uphill Acceleration Assist
+const byte VCU_FunDisplayBool5_TerrainAssist = (1 << 2);   // app: Uneven Terrain Throttle Assist
+const byte VCU_FunDisplayBool5_DownhillAssist = (1 << 0);  // app: Downhill Deceleration Assist
+```
   
-here's how the stock GT3Pro (F3/G3/GT3) BLE subscribe to realtime parameters. The only part I've really decoded is that the last field indicates the "width" of the response, 16 bit, 8 bit, down to nibbles and flags.  ZT3 does not subscribe, LED display is drived directly by VCU  
+***********  
+## Subscribed Parameters (not ZT3)  
   
-foo=bytearray(b'\x5a\xa5\x??\x23\x16\x02\xfd\x01**\x0a'  
+Pretty much all the infomation on the display is received this way; this area needs much research.  In the myBLE code, I build an array keyed on the subscription packet "variables" so it's easy to reference the data values.  Unfortunately for ZT3 owners, this functionality does not appear to be implemented since the LED display is driven directly by the VCU.  
   
-        +b'\x89\x52\x76\x7e\x10'    # HH - acceleration intensity?
-        +b'\x89\x7a\xaa\xdd\x10'    # miles to zero in current mode  
-        +b'\xc5\x0a\x44\xac\x10'   # trip distance?
-        +b'\xb3\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xb2\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xad\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xac\xd1\xdd\xa3\x10'   "00 00"
-        +b'\xaf\xd1\xdd\xa3\x10'   "00 00"
-        +b'\x44\x6c\xe5\x6f\x10'    # MPH  
-        +b'\xae\x48\x4a\xad\x10'   "00 05"
-        +b'\x9e\xf9\x96\x90\x10'   "01 00"
-        +b'\xe4\x65\x9b\x9c\x10'    # HH boostgauge (0xc8=200), LL 06 in 2wd race boost, 0 otherwise
-                                    # LL is 0<>6 as HH is 0<>c8(100*2)....  "0100" (hh=1 ll=0): "enable boost fail"
-        +b'\x92\x00\x9a\x22\x10'  
-  
-        +b'\x64\xd0\xf6\xa4\x08'    # battery percent bar  
-        +b'\x12\x45\x6a\x61\x08'    # battery background gauge  
-        +b'\x70\xe0\xe2\xb3\x08'    # battery percent ?  
-        +b'\x8a\x38\x99\xe7\x08'    "00"
-  
-        +b'\xda\xb2\x89\x86\x04'    # H:charging (1=charging, 2=flash charging)
-        +b'\xa1\x24\x01\x7e\x04'    # L:mode (1=walk, 2=eco, 3=sport, 4=race)  
-        +b'\x4b\xcb\xf9\xf8\x04'    # H:1-f battery runs out "shutting down in ??"
-        +b'\x75\x1d\xbc\xa2\x04'    # L:headlights (0=off, 1=low, 2=high, 3=auto low, 4=auto high, 5=auto mode (off))  
-  
-        ( +b'\x8f\x12\xdb\x46\x04'  # added in vcu 1.2.2 )  
-  
-        +b'\x9f\x6f\x41\x42\x01'  # 8 2wd icon  
-        +b'\x98\x8d\xb2\x17\x01'  # 4 sabs on icon  
-        +b'\x29\x0a\xbc\xcf\x01'  # 2 sdtc disabled icon  
-        +b'\xcc\xba\xe7\x88\x01'  # 1 "trip" (vs odo)  
-        +b'\xe5\xe9\x99\x0c\x01'  # 8 imperial set, metric clear
-        +b'\x61\xe9\x41\x18\x01'  # 4 TCS disabled icon  
-        +b'\x8a\xa8\xb5\x16\x01'  # 2 vehicle is parked  
-        +b'\xb3\xd7\xef\x70\x01'  # 1 RBS active
-  
-        +b'\x03\x26\x1a\x75\x01'  # 8 "caution brake now" impact warning  
-        +b'\x39\xb0\xbf\x06\x01'  # 4 anti bumping on  
-        +b'\x3b\x26\xe8\x20\x01'  # 2 downhill assist on  
-        +b'\x55\x25\x1a\x7f\x01'  # 1 uphill pushing on  
-        +b'\x2b\x71\x39\xf7\x01'  # 8 "H"illpark mode enable  
-        +b'\x6b\x64\x4e\xac\x01'  # ?
-        +b'\x19\xbd\x86\x00\x01'  # 2 cruise control on  
-        +b'\x1a\x93\x7d\x0c\x01'  # 1 external battery installed  
-        +b'\x??\x??')  
-  
-  
-This yields a response like  
+The VCU (0x16) will respond only to a packet from TFT (0x23); a WRITE to 0xfd containing an arbitrary number (0x01) followed by desired update frequency (0x0a by default, = ~5 updates/sec).  Then it's a repeating series of 32bit "parameter" and "width" of response (ie: 16/8/4/1 bits).  
+
+The VCU then starts streaming values, in the form of a "*fake*" WRITE_NR to TFT register 0xfe.  
         16:23 fe=01 00 00 1b 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 c8 06 00 00 53 53 53 00 04 00 fa 00  
   
-  
-more investigation is needed.  
+anyway, check x3defs.h for the latest.
+```
+// 16bits
+const unsigned long SUB_Watts = 0x7e765289;    // f3 watts (2e: 05)
+const unsigned long SUB_DistRemain = 0xddaa7a89;  // max 3 digits fit GT3
+const unsigned long SUB_TripDist = 0xac440ac5;    // 1 mile on GT3, .1 miles on G3/F3
+...
+const unsigned long SUB_a3ddd1ac = 0xa3ddd1ac;  // "00 01"=overspeed
+const unsigned long SUB_Speed = 0x6fe56c44;
+...
+const unsigned long SUB_Boost = 0x9c9b65e4;
+const unsigned long SUB_229a0092 = 0x229a0092;  // "01 00"=bumpy?
+...
+// 8bits
+const unsigned long SUB_BatteryPct = 0xa4f6d064;
+const unsigned long SUB_EcoBattery = 0x616a4512;
+...
+// 4bits
+const unsigned long SUB_Charging = 0x8689b2da;
+const unsigned long SUB_GearMode = 0x7e0124a1;
+const unsigned long SUB_ShutdownTimer = 0xf8f9cb4b;
+const unsigned long SUB_Headlight = 0xa2bc1d75;
+// flags
+const unsigned long SUB_2WD = 0x42416f9f;
+const unsigned long SUB_SABS = 0x17b28d98;
+const unsigned long SUB_SDTC_DIS = 0xcfbc0a29;  // maybe opposite G3 vs GT3?
+const unsigned long SUB_ODO_TRIP = 0x88e7bacc;
+const unsigned long SUB_IMPERIAL = 0x0c99e9e5;
+const unsigned long SUB_TCS_DIS = 0x1841e961;  // maybe opposite G3 vs GT3?
+const unsigned long SUB_PARKED = 0x16b5a88a;
+const unsigned long SUB_RBS = 0x70efd7b3;
+const unsigned long SUB_IMPACTW = 0x751a2603;
+const unsigned long SUB_ANTIBUMP = 0x06bfb039;
+const unsigned long SUB_DOWNASST = 0x20e8263b;  // GT3Pro
+const unsigned long SUB_UPPUSH = 0x7f1a2555;    // GT3Pro
+const unsigned long SUB_HILLPARK = 0xf739712b;  // GT3Pro
+const unsigned long SUB_ac4e646b = 0xac4e646b;  // GT3Pro
+const unsigned long SUB_CRUISEC = 0x0086bd19;   // GT3Pro
+const unsigned long SUB_EXT_BAT = 0x0c7d931a;   // GT3Pro
+```
+
 
 ```
 gt3pro vcu 1.2.0
@@ -125,8 +148,10 @@ f3 vcu
                      01 0a 89 52 76 7e 10 89 7a aa dd 10 c5 0a 44 ac 10 b3 d1 dd a3 10 b2 d1 dd a3 10 ad d1 dd a3 10 ac d1 dd a3 10 af d1 dd a3 10 44 6c e5 6f 10 ae 48 4a ad 10 9e f9 96 90 10 e4 65 9b 9c 10 92 00 9a 22 10 a3 54 fa 8a 10 64 d0 f6 a4 08 12 45 6a 61 08 70 e0 e2 b3 08 8a 38 99 e7 08 da b2 89 86 04 a1 24 01 7e 04 4b cb f9 f8 04 75 1d bc a2 04 8f 12 db 46 04 03 26 1a 75 04 9f 6f 41 42 01 98 8d b2 17 01 29 0a bc cf 01 cc ba e7 88 01 e5 e9 99 0c 01 61 e9 41 18 01 8a a8 b5 16 01 b3 d7 ef 70 01 39 b0 bf 06 01  
 ```
   
-## patterns  
-some status isn't "clearly" communicated, it's a sequence of this that that this, other that that this... here's some examples.  
+  
+###########  
+## patterns (ZT3 unknown)  
+some status isn't "clearly" communicated, it's seems only communicated by a sequence of this that that this, other that that this... here's some examples:    
   
 abnormality alert, first touch  
 	16:23 62=00 00  
@@ -159,120 +184,10 @@ motion clear:
 16:23 62=00 00  
   
   
-************
-## Registers
-  
-everything below is "obsolete", best to refer to myBLE4/x3regs.h https://github.com/MacintoshKeyboardHacking/segMod/blob/main/myBLE4/x3regs.h
-
-
-## notes  
-```
-POC shell commands  
-  
-./sendcmd.py 5aa5023e16790001002fff		turn scooter on, may need to send twice    
-./sendcmd.py 5aa5023e16790002002eff		turn off  
-  
-./sendcmd.py 5aa5023e165600010052ff		completely break scooter?  
-./sendcmd.py 5aa5023e165600000053ff		? un-break scooter (turns on)  
-
-write:
-../../myBLE2/sendcmd.py 5aa5 02 3f16 02 4b00005bff - resets charging
-
-TX: 5a a5 02 3f 16 02 3d 00 00 69 ff  - turn on?
-
-5a a5 02 3e 16 79 00 02 00 2e ff		off
-5a a5 02 3e 16 79 00 01 00 2f ff		on
-
-5a a5 02 3e 07 7a 00 00 01 3d ff		deep sleep
-5a a5 00 07 3e fa 00 c0 fe			confirm
-
-
-``` 
-  
-## Registers  
-(update: see also myBLE4/xregs.h)  
-  
-     3e:16 1c=     - activated           				.... 1... .... ....  
-
-     3e:16 1d=19-09- abnormality alert off				0... .... .... ....  
-     3e:16 1d=19-89- abnormality alert on				1... .... .... ....  
-     3e:16 1d=19-81- direction indiciator sound off		.... 0... .... ....  
-     3e:16 1d=19-89- direction indicator sound on		.... 1... .... ....  
-     3e:16 1d=19-81-85 GT3 turbo per SHU        		.... .1.. .... ....  
-     3e:16 1d=9d-88-? set digital code lock 0001		.... .... 1... .... ?  
-     3e:16 1d=1d-88-? set combination lock				.... .... 0... .... ?  
-     3e:16 1d=39-89- park on slope on					.... .... ..1. ....  
-     3e:16 1d=19-89- park on slope off					.... .... ..0. ....  
-     3e:16 1d=09-89- walk dis		         			.... .... ...0 ....  
-     3e:16 1d=19-89- walk en		         			.... .... ...1 ....  
-     3e:16 1d=       imperial		                 		.... .... .... 1...  
-     3e:16 1d=       metric               				.... .... .... 0...  
-     3e:16 1d=1d-89- locking function on				.... .... .... .1..  
-     3e:16 1d=19-89- locking function off				.... .... .... .0..  
-     3e:16 1d=19-89- TCS on								.... .... .... ...1  
-     3e:16 1d=18-89- TCS off							.... .... .... ...0  
-  
-     3e:16 1e=21-0a- race mode enabled					.... ..1. .... ....  
-     3e:16 1e=21-09- sport mode enable					.... ...1 .... ....  
-     3e:16 1e=21-0b- S-ABS on							.... .... ..1. ....  
-     3e:16 1e=01-0b- S-ABS off							.... .... ..0. ....  
-     3e:16 1e=21-0b- app function tone on				.... .... .... ...1  
-     3e:16 1e=20-0b- app function tone off				.... .... .... ...0  
-  
-     3e:16 1f=01-02- disable abn-alert after fold=on	.... ..1. .... ....  
-     3e:16 1f=01-00- disable abn-alert after fold=off	.... ..0. .... ....  
-     3e:16 1f=01-01- poweroff after folding: on			.... ...1 .... ....  
-     3e:16 1f=01-00- poweroff after folding: off		.... ...0 .... ....  
-     3e:16 1f=31-00- continue charging after time=on	.... .... ..1. ....  
-     3e:16 1f=11-00- continue charging after time =of	.... .... ..0. ....  
-     3e:16 1f=11-00- scheduled charging on				.... .... ...1 ....  
-     3e:16 1f=01-00- scheduled charging off				.... .... ...0 ....  
-     3e:16 1f=03-00- breathing taillight on				.... .... .... ..1.  
-     3e:16 1f=01-00- breathing taillight off			.... .... .... ..0.  
-     3e:16 1f=01-00- auto headlight on					.... .... .... ...1  
-     3e:16 1f=00-00- auto headlight off					.... .... .... ...0  
-  
-     3e:16 49=01-0-	auto-poweroff after 1 minute  
-     3e:16 49=1e-0-	after 30  
-  
-     3e:16 42=05-00-	start speed 3mph	(set in km/hr)  
-     3e:16 42=00-00-	start speed 0mph  
-  
-     3e:16 70=00-00-	energy recovery disable  
-     3e:16 70=01-00-	energy recovery weak  
-     3e:16 70=02-00-	energy recovery standard  
-  
-     3e:7 82=50-00-!	charging limit 80%  
-     3e:7 82=64-00-!	charging limit 100%  
-  
-     3e:16 5d=00-00-	brighter when braking  
-     3e:16 5d=01-00-	flash when braking  
-  
-     3e:16 74=02-00-	alarm sensitivty high  
-     3e:16 74=01-00-	alarm sensitivty standard  
-     3e:16 74=00-00-	alarm sensitivity low  
-  
-     3e:16 47=05-00-!	set eco=3mph  
-     3e:16 47=19-00-!	set eco=16mph  
-  
-     3e:16 48=50-05-!	set sport mode=3mph  
-     3e:16 48=50-32-!	set sport mode=31mph  
-     3e:16 48=05-32-!	set race=3mph  
-     3e:16 48=50-32-!	set race =50  
-  
-  
-     3e:16 61=01-00-!	set digital code lock 0001  
-     3e:16 1d=9d-88-	set digital code lock 0001  
-     3e:16 71=86-68-0-0-set pattern code lock LRRL  
-  
-     23:16 d2=d-0-	ambient light level sensor  
-
-     16:55 = battery %  
-     16:57 = throttle?  00 00 > b4 01   (0x01b4)  
-     16:5a = drive mode (01=walk, 02=eco, 03=sport, 04=race)  
-
 *******************************************
-## Sent Messages  
+## Sent Messages (not ZT3)  
+
+With current 2026 firmware the TFT just displays whichever screen the VCU tells it to, selected by WRITEs to register 0x25.  However there is also realtime data being sent simultaneously through the subscribed parameters.  
 
      16:23 25=11-4-		display pattern unlock thing  
      16:23 3d=0-0-1f-d-6-12-	current time  
@@ -300,3 +215,20 @@ TX: 5a a5 02 3f 16 02 3d 00 00 69 ff  - turn on?
   
      16:23 25=13-00-		(scheduled charging off?)  
 
+************
+## updates?
+  
+a lot of this is now "obsolete", best to refer to myBLE4/x3regs.h https://github.com/MacintoshKeyboardHacking/segMod/blob/main/myBLE4/x3regs.h or wherever the latest one is... derp.
+  
+## notes  
+```
+POC shell commands  
+  
+myBLE2/sendcmd.py 5aa5023e16790001002fff		turn scooter on, may need to send twice    
+myBLE2/sendcmd.py 5aa5023e16790002002eff		turn off  
+  
+myBLE2/sendcmd.py 5aa5023e165600010052ff		completely break scooter?  
+myBLE2/sendcmd.py 5aa5023e165600000053ff		? un-break scooter (turns on)  
+
+``` 
+  
